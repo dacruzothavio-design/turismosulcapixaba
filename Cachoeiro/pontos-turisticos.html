@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontos Turísticos - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO AO INDEX) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa);
+        }
+
+        /* --- AJUSTE DO LOGO NO TOPO E RODAPÉ --- */
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* --- RESTO DO CSS DA PÁGINA --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pontos-container {
+            padding: 4rem 4%;
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+        }
+
+        .ponto-item {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .ponto-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .ponto-img {
+            flex: 1.2;
+            height: 520px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            position: relative;
+            background-color: #1e293b;
+        }
+
+        .ponto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .ponto-item:hover .ponto-img img {
+            transform: scale(1.05);
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.70);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+            z-index: 10;
+        }
+
+        .ponto-item.active .info-panel {
+            left: 0;
+        }
+
+        .info-panel h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--rosa);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-panel .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.95);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .info-panel .info-row .icon {
+            font-size: 1.2rem;
+        }
+
+        .info-panel .close-panel {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .info-panel .close-panel:hover {
+            background: var(--rosa);
+        }
+
+        .ponto-info {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .ponto-info .tag {
+            display: inline-block;
+            background: var(--azul-profundo);
+            color: var(--rosa);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .ponto-info h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--azul-profundo);
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .ponto-info p {
+            color: var(--cinza-texto, #475569);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .ponto-info strong {
+            color: var(--azul-profundo);
+        }
+
+        .dicas-lista {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .dicas-lista li {
+            font-size: 0.85rem;
+            color: var(--cinza-texto);
+            background: var(--cinza-claro);
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--azul-principal);
+            line-height: 1.4;
+        }
+
+        .dicas-lista li strong {
+            color: var(--azul-profundo);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-saiba-mais, .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .btn-saiba-mais {
+            background: #E0F2FE;
+            color: #0369A1;
+        }
+
+        .btn-saiba-mais:hover {
+            background: #BAE6FD;
+            transform: translateY(-2px);
+        }
+
+        .btn-maps {
+            background: var(--rosa);
+            color: #fff;
+        }
+
+        .btn-maps:hover {
+            background: #DB2777;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .pontos-container {
+                padding: 3rem 5%;
+                gap: 4rem;
+            }
+            .ponto-item, 
+            .ponto-item:nth-child(even) {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .ponto-img {
+                width: 100%;
+                height: 350px;
+            }
+            .ponto-info h2 {
+                font-size: 1.9rem;
+            }
+            .info-panel {
+                padding: 1.5rem;
+            }
+            .dicas-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html" class="active">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <!-- Links do Mobile atualizados para ficarem iguais ao topo -->
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html" class="active">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">O QUE VISITAR</span>
+        <h1>Pontos Turísticos</h1>
+        <p>Do cartão-postal que aponta para o céu às águas que refrescam o sul capixaba. Descubra as belezas da região.</p>
+    </header>
+
+    <section class="pontos-container">
+        
+        <!-- 1. Pico do Itabira -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/pico-itabira.jpg" alt="Pico do Itabira">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 9999-4138 (Agendamento)</div>
+                    <div class="info-row"><span class="icon">📍</span> Rodovia Cachoeiro-Burarama, km 7 - Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Domingo: Passeio guiado a partir das 8h</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Natureza</span>
+                <h2>Pico do Itabira</h2>
+                <p>Formação rochosa com cerca de 700 metros de altitude, em formato de dedo indicador. É o símbolo maior da paisagem cachoeirense e oferece uma vista espetacular, especialmente ao pôr do sol.</p>
+                <p><strong>Acesso:</strong> O Eco Park Itabira funciona aos domingos, com passeio guiado (R$ 25), almoço (R$ 50) e café da tarde (R$ 15). Mediante agendamento prévio.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 3 a 4 horas (inclui trilha e refeição)</li>
+                    <li><strong>Dificuldade:</strong> Média (subida íngreme)</li>
+                    <li><strong>Ideal para:</strong> Fotos, contato com a natureza e descanso</li>
+                    <li><strong>Não esqueça:</strong> Protetor solar, água e tênis adequado</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Eco+Park+Itabira+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Cachoeira Alta -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/cachoeira-alta.jpg" alt="Cachoeira Alta">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3522-0720</div>
+                    <div class="info-row"><span class="icon">📍</span> Distrito de São Vicente, Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Sábado e Domingo: 8h às 17h</div>
+                    <div class="info-row"><span class="icon">🎟️</span> Entrada: R$ 10 (crianças até 10 anos grátis)</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Aventura</span>
+                <h2>Cachoeira Alta</h2>
+                <p>Localizada no distrito de São Vicente, possui uma queda d'água de aproximadamente 100 metros de altura. O local conta com infraestrutura para banho e lazer, sendo permitido levar comida e fazer churrasco.</p>
+                <p><strong>Funcionamento:</strong> Aberta aos sábados e domingos, das 8h às 17h.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> Meio dia ou dia inteiro (levar churrasco)</li>
+                    <li><strong>Estrutura:</strong> Banheiros, churrasqueiras e áreas de sombra</li>
+                    <li><strong>Ideal para:</strong> Famílias, banho de cachoeira e piquenique</li>
+                    <li><strong>Dica extra:</strong> Chegue cedo para garantir um bom lugar</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Cachoeira+Alta+São+Vicente+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Casa de Cultura Roberto Carlos -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/casa-roberto.jpg" alt="Casa de Cultura Roberto Carlos">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3511-6106</div>
+                    <div class="info-row"><span class="icon">📍</span> Rua João de Deus Madureira, 122-148 - Recanto</div>
+                    <div class="info-row"><span class="icon">⏰</span> Ter a Sex: 8h às 18h | Sáb: 9h às 15h</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Cultura</span>
+                <h2>Casa de Cultura Roberto Carlos</h2>
+                <p>Casa onde Roberto Carlos viveu boa parte da infância, transformada em museu. O acervo reúne objetos pessoais, móveis preservados da época, discos, esculturas e fotos.</p>
+                <p><strong>Funcionamento:</strong> Terça a sexta, 8h às 18h; sábado, 9h às 15h. Segunda, domingo e feriados apenas com agendamento.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 30 minutos a 1 hora</li>
+                    <li><strong>Entrada:</strong> Gratuita</li>
+                    <li><strong>Ideal para:</strong> Fãs do cantor, história e cultura</li>
+                    <li><strong>Acessibilidade:</strong> Local com espaço adaptado</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Casa+de+Cultura+Roberto+Carlos+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Ponte de Ferro -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/ponte.jpg" alt="Ponte de Ferro">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Rio Itapemirim (Centro)</div>
+                    <div class="info-row"><span class="icon">⏰</span> Acesso livre 24h</div>
+                    <div class="info-row"><span class="icon">💡</span> Melhor horário: Fim da tarde</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Patrimônio</span>
+                <h2>Ponte de Ferro</h2>
+                <p>Ponte ferroviária de estrutura metálica inglesa, inaugurada em 27 de junho de 1910. Hoje é utilizada por pedestres, ciclistas e veículos leves.</p>
+                <p><strong>Dica:</strong> Um importante marco histórico da cidade e point tradicional para apreciar o pôr do sol sobre o Rio Itapemirim.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 30 minutos (caminhada)</li>
+                    <li><strong>Entrada:</strong> Gratuita</li>
+                    <li><strong>Ideal para:</strong> Caminhadas, fotos e pôr do sol</li>
+                    <li><strong>Dica extra:</strong> Caminhe até o Museu Ferroviário nas proximidades</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Ponte+de+Ferro+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. FLONA -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/flona.jpg" alt="FLONA">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 9999-4138</div>
+                    <div class="info-row"><span class="icon">📍</span> Distrito de Burarama, Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Ter a Dom: 8h às 16h</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Natureza</span>
+                <h2>FLONA - Floresta Nacional de Pacotuba</h2>
+                <p>Localizada no distrito de Burarama, possui cerca de 450 hectares de Mata Atlântica, com árvores centenárias e espécies ameaçadas de extinção. Conta com trilhas, pontes suspensas e piquenique.</p>
+                <p><strong>Funcionamento:</strong> Visitação gratuita de terça a domingo, das 8h às 16h. Agendamento necessário.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 2 a 3 horas</li>
+                    <li><strong>Guia:</strong> Recomendado para as trilhas mais longas</li>
+                    <li><strong>Ideal para:</strong> Ecoturismo, observação de aves e fotos</li>
+                    <li><strong>Não esqueça:</strong> Repelente e roupas leves</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Floresta+Nacional+de+Pacotuba+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Pedra da Penha -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/pedra-penha.jpg" alt="Pedra da Penha">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Alto São Vicente, Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Acesso livre (Trilha de 2km)</div>
+                    <div class="info-row"><span class="icon">🙏</span> Local com altar religioso</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Mirante</span>
+                <h2>Pedra da Penha</h2>
+                <p>Eleita a 1ª das 7 maravilhas de Cachoeiro, fica em Alto São Vicente. O topo da pedra está a cerca de 1.200 metros de altitude, com uma trilha de aproximadamente 2 km.</p>
+                <p><strong>Detalhe:</strong> O local tem forte tradição religiosa, com um altar a Nossa Senhora da Penha aos pés da pedra.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 2 a 3 horas (ida e volta)</li>
+                    <li><strong>Dificuldade:</strong> Média (trilha de 2km)</li>
+                    <li><strong>Ideal para:</strong> Vista panorâmica, fotos e fé</li>
+                    <li><strong>Não esqueça:</strong> Água e calçado confortável</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Pedra+da+Penha+São+Vicente+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Casa dos Braga -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/biblioteca.jpg" alt="Casa dos Braga">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3199-2004</div>
+                    <div class="info-row"><span class="icon">📍</span> Rua 25 de Março, 166 - Centro</div>
+                    <div class="info-row"><span class="icon">⏰</span> Seg a Sex: 12h às 18h</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Cultura</span>
+                <h2>Casa dos Braga</h2>
+                <p>Centro cultural dedicado à memória dos escritores Rubem Braga e Newton Braga, dois dos filhos mais ilustres de Cachoeiro. O espaço preserva acervo literário e promove atividades culturais.</p>
+                <p><strong>Funcionamento:</strong> Segunda a sexta, das 12h às 18h. Fins de semana mediante agendamento.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 45 minutos a 1 hora</li>
+                    <li><strong>Entrada:</strong> Gratuita</li>
+                    <li><strong>Ideal para:</strong> Amantes da literatura e história</li>
+                    <li><strong>Dica extra:</strong> Combine com um passeio pelo centro histórico</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Casa+dos+Braga+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Palácio Bernardino Monteiro -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/palacio-bernardino.jpg" alt="Palácio Bernardino Monteiro">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Praça Jerônimo Monteiro, Centro</div>
+                    <div class="info-row"><span class="icon">⏰</span> Visitação com agendamento prévio</div>
+                    <div class="info-row"><span class="icon">🏛️</span> Sede do governo municipal</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Patrimônio</span>
+                <h2>Palácio Bernardino Monteiro</h2>
+                <p>Construção de estilo eclético inaugurada em 1913, abrigou o segundo grupo escolar do Espírito Santo. Hoje é sede do governo municipal e conta com a Sala de Exposições Levino Fanzeres.</p>
+                <p><strong>Visitação:</strong> O térreo é aberto para visitas individuais ou de grupos com agendamento.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 30 a 45 minutos</li>
+                    <li><strong>Entrada:</strong> Gratuita (com agendamento)</li>
+                    <li><strong>Ideal para:</strong> Arquitetura, história e exposições</li>
+                    <li><strong>Dica extra:</strong> Fotografe a fachada, um marco do centro</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Palácio+Bernardino+Monteiro+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Museu Ferroviário -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/museu-ferroviario.jpg" alt="Museu Ferroviário">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3199-2005</div>
+                    <div class="info-row"><span class="icon">📍</span> Rua Coronel Francisco Braga, 71 - Guandú</div>
+                    <div class="info-row"><span class="icon">⏰</span> Seg a Sex: 9h às 15h</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Patrimônio</span>
+                <h2>Museu Ferroviário Domingos Lage</h2>
+                <p>Localizado na antiga Estação Ferroviária de 1903, o museu preserva as características originais da construção e conta a história da ferrovia na região.</p>
+                <p><strong>Funcionamento:</strong> Segunda a sexta, das 9h às 15h. Entrada gratuita.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 30 a 45 minutos</li>
+                    <li><strong>Entrada:</strong> Gratuita</li>
+                    <li><strong>Ideal para:</strong> História ferroviária e fotos antigas</li>
+                    <li><strong>Dica extra:</strong> Visite a Ponte de Ferro, logo ao lado</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Museu+Ferroviário+Domingos+Lage+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+                <!-- 10. Mercado Municipal -->
+                <div class="ponto-item">
+                    <div class="ponto-img">
+                        <img src="img/mercado-municipal.jpg" alt="Mercado Municipal">
+                        <div class="info-panel">
+                            <button class="close-panel">✕</button>
+                            <h3>Detalhes do Local</h3>
+                            <div class="info-row"><span class="icon">📍</span> Rua Costa Pereira, Centro</div>
+                            <div class="info-row"><span class="icon">⏰</span> Seg a Sex: 9h às 17h</div>
+                            <div class="info-row"><span class="icon">🛒</span> Açougues, mercearias, feira, barbearia e bares</div>
+                        </div>
+                    </div>
+                    <div class="ponto-info">
+                        <span class="tag">Comércio Local</span>
+                        <h2>Mercado Municipal de Cachoeiro</h2>
+                        <p>Espaço tradicional do comércio popular de Cachoeiro, que reúne açougues, mercearias, feira, opções de alimentação, barbearia e bares. É um bom lugar para sentir o dia a dia da cidade.</p>
+                        <p><strong>Funcionamento:</strong> Segunda a sexta, das 9h às 17h.</p>
+                        <ul class="dicas-lista">
+                            <li><strong>Tempo de visita:</strong> 45 minutos a 1 hora</li>
+                            <li><strong>Entrada:</strong> Gratuita</li>
+                            <li><strong>Ideal para:</strong> Fazer compras, comer algo e conhecer o comércio local</li>
+                            <li><strong>Dica extra:</strong> Aproveite para almoçar ou fazer um lanche por lá</li>
+                        </ul>
+                        <div class="btn-group">
+                            <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                            <a href="https://maps.google.com/?q=Mercado+Municipal+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- 11. Cachoeira de Bom Jardim -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/cachoeira-bom-jardim.jpg" alt="Cachoeira de Bom Jardim">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Distrito de São Vicente, Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Sábados, Domingos e Feriados</div>
+                    <div class="info-row"><span class="icon">🎟️</span> Entrada gratuita</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Natureza</span>
+                <h2>Cachoeira de Bom Jardim</h2>
+                <p>Localizada no distrito de São Vicente, possui pequenas quedas d'água cristalinas que formam um poço perfeito para banho e descanso. Ambiente rústico e tranquilo.</p>
+                <p><strong>Funcionamento:</strong> Entrada gratuita, aberta aos finais de semana e feriados. Possui bar e churrasqueiras.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> Meio dia</li>
+                    <li><strong>Estrutura:</strong> Bar e churrasqueiras no local</li>
+                    <li><strong>Ideal para:</strong> Banho de cachoeira e descanso</li>
+                    <li><strong>Dica extra:</strong> Leve dinheiro para consumir no bar local</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Cachoeira+de+Bom+Jardim+São+Vicente+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+         <!-- 12. Mirante de Alto Formoso -->
+         <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/mirante-alto-formoso.jpg" alt="Mirante de Alto Formoso">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Região de Alto Formoso</div>
+                    <div class="info-row"><span class="icon">⏰</span> Acesso livre</div>
+                    <div class="info-row"><span class="icon">🚗</span> Acesso fácil de carro</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Mirante</span>
+                <h2>Mirante de Alto Formoso</h2>
+                <p>Localizado na região de Alto Formoso, oferece uma vista panorâmica privilegiada da cidade e das montanhas ao redor. Um ponto perfeito para contemplação e fotografias.</p>
+                <p><strong>Dica:</strong> Leve água e protetor solar para aproveitar a vista com mais conforto.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 30 a 45 minutos</li>
+                    <li><strong>Acesso:</strong> Fácil, de carro</li>
+                    <li><strong>Ideal para:</strong> Pôr do sol e fotos panorâmicas</li>
+                    <li><strong>Não esqueça:</strong> Água e protetor solar</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Mirante+Alto+Formoso+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Pedra da Ema -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/pedra-ema.jpg" alt="Pedra da Ema">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Distrito de Burarama, Zona Rural</div>
+                    <div class="info-row"><span class="icon">⏰</span> Acesso livre (recomenda-se guia)</div>
+                    <div class="info-row"><span class="icon">🥾</span> Trilha ecológica</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Natureza</span>
+                <h2>Pedra da Ema – Burarama</h2>
+                <p>Formação rochosa localizada no distrito de Burarama, próxima à FLONA de Pacotuba. O local é conhecido por suas paisagens naturais e trilhas que atraem aventureiros e amantes do ecoturismo.</p>
+                <p><strong>Dica:</strong> Combine a visita com um passeio à Floresta Nacional de Pacotuba, que fica nas proximidades.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 2 a 3 horas</li>
+                    <li><strong>Dificuldade:</strong> Média (recomenda-se guia)</li>
+                    <li><strong>Ideal para:</strong> Ecoturismo e trilhas</li>
+                    <li><strong>Não esqueça:</strong> Repelente e água</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Pedra+da+Ema+Burarama+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. Pedra do Caramba -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/pedra-caramba.jpg" alt="Pedra do Caramba">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Zona Rural de Cachoeiro</div>
+                    <div class="info-row"><span class="icon">⏰</span> Acesso livre (recomenda-se guia)</div>
+                    <div class="info-row"><span class="icon">🧗</span> Local para escalada e trilha</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Aventura</span>
+                <h2>Pedra do Caramba</h2>
+                <p>Formação rochosa que atrai praticantes de escalada e trilhas. O nome curioso vem da reação de quem chega ao topo e se depara com a vista impressionante da região.</p>
+                <p><strong>Dica:</strong> Recomendado ir com guias ou pessoas que conheçam o local. O acesso pode ser desafiador.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 3 a 4 horas (trilha e escalada)</li>
+                    <li><strong>Dificuldade:</strong> Alta (recomenda-se guia)</li>
+                    <li><strong>Ideal para:</strong> Escalada e aventura</li>
+                    <li><strong>Não esqueça:</strong> Equipamento adequado e água</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Pedra+do+Caramba+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. Fábrica de Pios -->
+        <div class="ponto-item">
+            <div class="ponto-img">
+                <img src="img/fabrica-pios.jpg" alt="Fábrica de Pios">
+                <div class="info-panel">
+                    <button class="close-panel">✕</button>
+                    <h3>Detalhes do Local</h3>
+                    <div class="info-row"><span class="icon">📍</span> Zona Rural (verificar localização exata no mapa)</div>
+                    <div class="info-row"><span class="icon">⏰</span> Visitas com agendamento prévio</div>
+                    <div class="info-row"><span class="icon">🪶</span> Artesanato tradicional em madeira</div>
+                </div>
+            </div>
+            <div class="ponto-info">
+                <span class="tag">Cultura</span>
+                <h2>Fábrica de Pios</h2>
+                <p>Espaço dedicado à produção artesanal de pios de madeira, instrumentos tradicionais usados na caça e no lazer rural. A visita proporciona uma imersão na cultura e no artesanato local, conhecendo o processo de fabricação e a história dessa prática.</p>
+                <p><strong>Funcionamento:</strong> Visitas guiadas mediante agendamento prévio com os artesãos locais.</p>
+                <ul class="dicas-lista">
+                    <li><strong>Tempo de visita:</strong> 1 a 2 horas</li>
+                    <li><strong>Entrada:</strong> Gratuita (com agendamento)</li>
+                    <li><strong>Ideal para:</strong> Cultura, artesanato e história local</li>
+                    <li><strong>Dica extra:</strong> Compre um pio como lembrança e apoie os artesãos</li>
+                </ul>
+                <div class="btn-group">
+                    <button class="btn-saiba-mais" onclick="togglePanel(this)">Saiba Mais +</button>
+                    <a href="https://maps.google.com/?q=Fábrica+de+Pios+Cachoeiro+de+Itapemirim" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <!-- TROCADO AQUI NO RODAPÉ -->
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    <script>
+        function togglePanel(button) {
+            const currentItem = button.closest('.ponto-item');
+            const isActive = currentItem.classList.contains('active');
+            
+            document.querySelectorAll('.ponto-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (!isActive) {
+                currentItem.classList.add('active');
+            }
+        }
+
+        document.querySelectorAll('.close-panel').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Linha que deletava o card removida:
+                this.closest('.ponto-item').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

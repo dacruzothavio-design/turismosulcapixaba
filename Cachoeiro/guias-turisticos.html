@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guias Turísticos - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO ÀS OUTRAS PÁGINAS) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa) !important;
+        }
+
+        /* --- CORREÇÃO DO TAMANHO DO LOGO NO TOPO E RODAPÉ --- */
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* --- INÍCIO DA NOVA SEÇÃO HERO --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 10% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .page-hero p { 
+            max-width: 650px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid de Guias */
+        .perso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            padding: 4rem 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 440px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Frente: foto do guia com nome por cima */
+        .flip-card-front {
+            background-color: var(--azul-profundo);
+            justify-content: flex-end;
+        }
+
+        .flip-card-front .guia-foto {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .flip-card-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0) 55%);
+            z-index: 1;
+        }
+
+        .flip-card-front .nome-overlay {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--branco);
+            padding: 1.5rem;
+        }
+
+        .flip-card-front .nome-overlay h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.35rem;
+            margin: 0 0 0.4rem 0;
+            color: var(--branco);
+        }
+
+        .flip-card-front .nome-overlay span {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--rosa);
+            font-weight: 700;
+        }
+
+        /* Verso: contatos */
+        .flip-card-back {
+            background: var(--azul-profundo);
+            color: var(--branco);
+            transform: rotateY(180deg);
+            padding: 2rem 1.5rem;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0.7rem;
+        }
+
+        .flip-card-back h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.25rem;
+            margin: 0 0 0.2rem 0;
+            color: var(--rosa);
+            text-align: center;
+        }
+
+        .flip-card-back .bio-sub {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.6rem;
+            text-align: center;
+        }
+
+        .guia-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.7rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: var(--transicao);
+            word-break: break-word;
+            text-align: center;
+        }
+        .guia-btn.whats { background: #25D366; color: #fff; }
+        .guia-btn.whats:hover { background: #1EBE5A; }
+        .guia-btn.insta { background: linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%); color: #fff; }
+        .guia-btn.insta:hover { filter: brightness(1.12); }
+        .guia-btn.mail { background: rgba(255,255,255,0.12); color: #fff; }
+        .guia-btn.mail:hover { background: rgba(255,255,255,0.22); }
+        .guia-btn.face { background: #1877F2; color: #fff; }
+        .guia-btn.face:hover { background: #1465D0; }
+
+        /* --- ÍCONES REAIS (WhatsApp, Instagram, Facebook, E-mail) --- */
+        .guia-btn::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            background-color: currentColor;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            -webkit-mask-position: center; mask-position: center;
+            -webkit-mask-size: contain; mask-size: contain;
+        }
+        .guia-btn.whats::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z%22/%3E%3C/svg%3E"); }
+        .guia-btn.insta::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M12%200C8.74%200%208.333.015%207.053.072%205.775.132%204.905.333%204.14.63c-.789.306-1.459.717-2.126%201.384S.935%203.35.63%204.14C.333%204.905.131%205.775.072%207.053.012%208.333%200%208.74%200%2012s.015%203.667.072%204.947c.06%201.277.261%202.148.558%202.913.306.788.717%201.459%201.384%202.126.667.666%201.336%201.079%202.126%201.384.766.296%201.636.499%202.913.558C8.333%2023.988%208.74%2024%2012%2024s3.667-.015%204.947-.072c1.277-.06%202.148-.262%202.913-.558.788-.306%201.459-.718%202.126-1.384.666-.667%201.079-1.335%201.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319%201.347%2020.651.935%2019.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012%2015.26%200%2012%200zm0%202.16c3.203%200%203.585.016%204.85.071%201.17.055%201.805.249%202.227.415.562.217.96.477%201.382.896.419.42.679.819.896%201.381.164.422.36%201.057.413%202.227.057%201.266.07%201.646.07%204.85s-.015%203.585-.074%204.85c-.061%201.17-.256%201.805-.421%202.227-.224.562-.479.96-.899%201.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211%200-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844%200-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689%201.379-.898.42-.166%201.051-.361%202.221-.421%201.275-.045%201.65-.06%204.859-.06l.045.03zm0%203.678c-3.405%200-6.162%202.76-6.162%206.162%200%203.405%202.76%206.162%206.162%206.162%203.405%200%206.162-2.76%206.162-6.162%200-3.405-2.76-6.162-6.162-6.162zM12%2016c-2.21%200-4-1.79-4-4s1.79-4%204-4%204%201.79%204%204-1.79%204-4%204zm7.846-10.405c0%20.795-.646%201.44-1.44%201.44-.795%200-1.44-.646-1.44-1.44%200-.794.646-1.439%201.44-1.439.793-.001%201.44.645%201.44%201.439z%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M12%200C8.74%200%208.333.015%207.053.072%205.775.132%204.905.333%204.14.63c-.789.306-1.459.717-2.126%201.384S.935%203.35.63%204.14C.333%204.905.131%205.775.072%207.053.012%208.333%200%208.74%200%2012s.015%203.667.072%204.947c.06%201.277.261%202.148.558%202.913.306.788.717%201.459%201.384%202.126.667.666%201.336%201.079%202.126%201.384.766.296%201.636.499%202.913.558C8.333%2023.988%208.74%2024%2012%2024s3.667-.015%204.947-.072c1.277-.06%202.148-.262%202.913-.558.788-.306%201.459-.718%202.126-1.384.666-.667%201.079-1.335%201.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319%201.347%2020.651.935%2019.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012%2015.26%200%2012%200zm0%202.16c3.203%200%203.585.016%204.85.071%201.17.055%201.805.249%202.227.415.562.217.96.477%201.382.896.419.42.679.819.896%201.381.164.422.36%201.057.413%202.227.057%201.266.07%201.646.07%204.85s-.015%203.585-.074%204.85c-.061%201.17-.256%201.805-.421%202.227-.224.562-.479.96-.899%201.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211%200-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844%200-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689%201.379-.898.42-.166%201.051-.361%202.221-.421%201.275-.045%201.65-.06%204.859-.06l.045.03zm0%203.678c-3.405%200-6.162%202.76-6.162%206.162%200%203.405%202.76%206.162%206.162%206.162%203.405%200%206.162-2.76%206.162-6.162%200-3.405-2.76-6.162-6.162-6.162zM12%2016c-2.21%200-4-1.79-4-4s1.79-4%204-4%204%201.79%204%204-1.79%204-4%204zm7.846-10.405c0%20.795-.646%201.44-1.44%201.44-.795%200-1.44-.646-1.44-1.44%200-.794.646-1.439%201.44-1.439.793-.001%201.44.645%201.44%201.439z%22/%3E%3C/svg%3E"); }
+        .guia-btn.face::before  { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M9.101%2023.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085%201.848-5.978%205.858-5.978.401%200%20.955.042%201.468.103a8.68%208.68%200%200%201%201.141.195v3.325a8.623%208.623%200%200%200-.653-.036%2026.805%2026.805%200%200%200-.733-.009c-.707%200-1.259.096-1.675.309a1.686%201.686%200%200%200-.679.622c-.258.42-.374.995-.374%201.752v1.297h3.919l-.386%202.103-.287%201.564h-3.246v8.245C19.396%2023.238%2024%2018.179%2024%2012.044c0-6.627-5.373-12-12-12s-12%205.373-12%2012c0%205.628%203.874%2010.35%209.101%2011.647Z%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M9.101%2023.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085%201.848-5.978%205.858-5.978.401%200%20.955.042%201.468.103a8.68%208.68%200%200%201%201.141.195v3.325a8.623%208.623%200%200%200-.653-.036%2026.805%2026.805%200%200%200-.733-.009c-.707%200-1.259.096-1.675.309a1.686%201.686%200%200%200-.679.622c-.258.42-.374.995-.374%201.752v1.297h3.919l-.386%202.103-.287%201.564h-3.246v8.245C19.396%2023.238%2024%2018.179%2024%2012.044c0-6.627-5.373-12-12-12s-12%205.373-12%2012c0%205.628%203.874%2010.35%209.101%2011.647Z%22/%3E%3C/svg%3E"); }
+        .guia-btn.mail::before  { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M2%205.5A1.5%201.5%200%200%201%203.5%204h17A1.5%201.5%200%200%201%2022%205.5v13a1.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%202%2018.5v-13zm2.4.5L12%2011.6%2019.6%206H4.4zM20%207.9l-7.4%205.5a1%201%200%200%201-1.2%200L4%207.9V18h16V7.9z%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M2%205.5A1.5%201.5%200%200%201%203.5%204h17A1.5%201.5%200%200%201%2022%205.5v13a1.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%202%2018.5v-13zm2.4.5L12%2011.6%2019.6%206H4.4zM20%207.9l-7.4%205.5a1%201%200%200%201-1.2%200L4%207.9V18h16V7.9z%22/%3E%3C/svg%3E"); }
+
+        /* --- FAZ OS LINKS DO VERSO FUNCIONAREM AO CLICAR --- */
+        .flip-card-back { pointer-events: none; }
+        .flip-card-front { pointer-events: auto; }
+
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-front { pointer-events: none; }
+            .flip-card:hover .flip-card-back { pointer-events: auto; }
+        }
+        .flip-card.flipped .flip-card-front { pointer-events: none; }
+        .flip-card.flipped .flip-card-back { pointer-events: auto; }
+
+        .guia-btn { position: relative; z-index: 5; cursor: pointer; }
+
+        @media (max-width: 600px) {
+            .perso-grid { padding: 3rem 5%; gap: 1.8rem; }
+            .flip-card { height: 430px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html" class="active">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html" class="active">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">PROFISSIONAIS LOCAIS</span>
+        <h1>Guias Turísticos</h1>
+        <p>Conheça os profissionais credenciados que podem tornar sua visita ao Sul Capixaba ainda mais especial.</p>
+    </header>
+
+    <section class="perso-grid">
+        <!-- Guia 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/cleide_prado.jpg" alt="Foto de Cleide Prado" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Cleide Prado</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Cleide Prado</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999752860" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99975-2860</a>
+                    <a href="https://instagram.com/Cleideprado7901" target="_blank" rel="noopener" class="guia-btn insta">@Cleideprado7901</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/celi_serafim_argeu.jpg" alt="Foto de Celi Serafim Argeu" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Celi Serafim Argeu</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Celi Serafim Argeu</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999685385" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99968-5385</a>
+                    <a href="https://instagram.com/CeliSerafim" target="_blank" rel="noopener" class="guia-btn insta">@CeliSerafim</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/anna_paula.jpg" alt="Foto de Anna Paula da Cunha" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Anna Paula da Cunha</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Anna Paula da Cunha</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528981145035" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 98114-5035</a>
+                    <a href="https://instagram.com/annapaula_cunha" target="_blank" rel="noopener" class="guia-btn insta">@annapaula_cunha</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/ermerson_costa.jpg" alt="Foto de Emerson Costa" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Emerson Costa</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Emerson Costa</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999233159" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99923-3159</a>
+                    <a href="https://instagram.com/emerson.costa.9421" target="_blank" rel="noopener" class="guia-btn insta">@emerson.costa.9421</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 5 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/lucimar_barros.jpg" alt="Foto de Lucimar Barros Costa" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Lucimar Barros Costa</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Lucimar Barros Costa</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/55289994662173" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99946-62173</a>
+                    <a href="https://instagram.com/ccapsul.turismo" target="_blank" rel="noopener" class="guia-btn insta">@ccapsul.turismo</a>
+                    <a href="mailto:lucimarcosta@gmail.com" class="guia-btn mail">lucimarcosta@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 6 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/edison_fassarella.jpg" alt="Foto de Edison Fassarella" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Edison Fassarella</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Edison Fassarella</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999325547" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99932-5547</a>
+                    <a href="https://instagram.com/fassatour" target="_blank" rel="noopener" class="guia-btn insta">@fassatour</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 7 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/garcia_marques.jpg" alt="Foto de Garcia Marques" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Garcia Marques</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Garcia Marques</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999562317" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99956-2317</a>
+                    <a href="https://instagram.com/garciamarques" target="_blank" rel="noopener" class="guia-btn insta">@garciamarques</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 8 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/luciana_lourenco.jpg" alt="Foto de Luciana Lourenço" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Luciana Lourenço</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Luciana Lourenço</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999389154" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99938-9154</a>
+                    <a href="https://instagram.com/L3turismo" target="_blank" rel="noopener" class="guia-btn insta">@L3turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 9 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/aline_reis.jpg" alt="Foto de Aline Reis" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Aline Reis</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Aline Reis</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999521594" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99952-1594</a>
+                    <a href="https://instagram.com/aline.s.reis.1" target="_blank" rel="noopener" class="guia-btn insta">@aline.s.reis.1</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 10 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/cristiano_neves.jpg" alt="Foto de Cristiano Neves da Cunha" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Cristiano Neves da Cunha</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Cristiano Neves da Cunha</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999152551" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99915-2551</a>
+                    <a href="https://instagram.com/cristiantur.turismo" target="_blank" rel="noopener" class="guia-btn insta">@cristiantur.turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 11 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/sandra_dezan.jpg" alt="Foto de Sandra Dezan de Sant’Anna" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Sandra Dezan de Sant’Anna</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Sandra Dezan de Sant’Anna</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999835847" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99983-5847</a>
+                    <a href="https://instagram.com/dezansandraa" target="_blank" rel="noopener" class="guia-btn insta">@dezansandraa</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 12 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/joao_luiz.jpg" alt="Foto de João Luiz Madureira" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>João Luiz Madureira</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>João Luiz Madureira</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999156889" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99915-6889</a>
+                    <a href="https://instagram.com/joaoluizmadureiraa" target="_blank" rel="noopener" class="guia-btn insta">@joaoluizmadureiraa</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 13 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/albertina_morais.jpg" alt="Foto de Albertina Morais" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Albertina Morais</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Albertina Morais</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999498143" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99949-8143</a>
+                    <a href="https://instagram.com/albertinaeliasdemoraes" target="_blank" rel="noopener" class="guia-btn insta">@albertinaeliasdemoraes</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 14 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/patricia_agostini.jpg" alt="Foto de Patrícia D&#x27;Agostini" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Patrícia D&#x27;Agostini</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Patrícia D&#x27;Agostini</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999385721" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99938-5721</a>
+                    <a href="https://instagram.com/dagostini_turismo" target="_blank" rel="noopener" class="guia-btn insta">@dagostini_turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guia 15 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img class="guia-foto" src="img/thais_theodoro.jpg" alt="Foto de Thais Theodoro Guaitolini" loading="lazy">
+                    <div class="nome-overlay">
+                        <h3>Thais Theodoro Guaitolini</h3>
+                        <span>Guia de Turismo</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Thais Theodoro Guaitolini</h3>
+                    <span class="bio-sub">Contatos</span>
+                    <a href="https://wa.me/5528999180004" target="_blank" rel="noopener" class="guia-btn whats">WhatsApp (28) 99918-0004</a>
+                    <a href="https://instagram.com/thaistheodoro.tour" target="_blank" rel="noopener" class="guia-btn insta">@thaistheodoro.tour</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // No celular (sem hover), o card vira ao tocar
+        if (window.matchMedia('(hover: none)').matches) {
+            document.querySelectorAll('.flip-card').forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) return;
+                    card.classList.toggle('flipped');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

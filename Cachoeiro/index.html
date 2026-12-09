@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo Sul Capixaba | Guia completo da região</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTE NO MENU DE NAVEGAÇÃO --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover {
+            color: var(--rosa);
+        }
+
+        /* --- ESTILO DA LOGO (NOVO) --- */
+        .logo-img {
+            width: 50px; /* Tamanho da logo no topo */
+            height: 50px;
+            border-radius: 50%; /* Deixa redonda */
+            object-fit: cover; /* Não distorce a imagem */
+            background-color: #2c3e50; /* Fundo provisório caso a imagem tenha fundo transparente */
+        }
+        /* Ajuste para a logo no rodapé ser um pouco maior */
+        .footer-logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #2c3e50;
+        }
+
+        /* HERO COM IMAGEM DE FUNDO */
+        .hero-home {
+            height: 100vh; min-height: 750px;
+            background:
+                linear-gradient(rgba(10, 15, 30, 0.20), rgba(10, 15, 30, 0.40)),
+                url('img/capa1.jpg') 100% 5%/cover no-repeat !important;
+            color: var(--branco); display: flex; flex-direction: column; justify-content: center; padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-tag { color: var(--rosa); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: block; animation: fadeInUp 0.8s ease-out; }
+        .hero-home h1 { font-family: 'Merriweather', serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.1; max-width: 900px; margin-bottom: 1.5rem; color: var(--branco); text-shadow: 0 4px 20px rgba(0,0,0,0.5); animation: fadeInUp 0.8s ease-out 0.1s both; }
+        .hero-home p { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 600px; margin-bottom: 2.5rem; color: rgba(255, 255, 255, 0.95); text-shadow: 0 2px 10px rgba(0,0,0,0.5); animation: fadeInUp 0.8s ease-out 0.2s both; }
+        .hero-botoes { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0; animation: fadeInUp 0.8s ease-out 0.3s both; }
+        .btn-rosa { background: var(--rosa); color: var(--branco); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transicao); border: none; cursor: pointer; }
+        .btn-rosa:hover { background: var(--rosa-escuro); transform: translateY(-3px); }
+        .btn-outline-branco { background: transparent; color: var(--branco); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, 0.6); transition: var(--transicao); }
+        .btn-outline-branco:hover { background: rgba(255, 255, 255, 0.15); border-color: #fff; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SEÇÕES */
+        .home-section { padding: 6rem 10%; max-width: 1400px; margin: 0 auto; }
+        .section-tag { color: var(--azul-principal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .section-title-home { font-family: 'Merriweather', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--azul-profundo); margin-bottom: 1rem; }
+        .section-desc { font-size: 1.1rem; color: var(--cinza-texto); margin-bottom: 3rem; max-width: 700px; }
+
+        /* CARDS DE TEMAS COM IMAGEM */
+        .temas-grid { 
+            display: grid; 
+            grid-template-columns: 1.2fr 1fr 1fr; 
+            grid-auto-rows: 220px;
+            gap: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .tema-card { 
+            background-size: cover; background-position: center;
+            border-radius: 24px; padding: 2rem; text-decoration: none; color: var(--branco); 
+            display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; 
+            transition: var(--transicao); position: relative; overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .tema-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.2) 100%);
+            z-index: 1; transition: var(--transicao);
+        }
+        .tema-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .tema-card:hover::before { background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 100%); }
+        
+        .tema-card.grande { grid-column: span 1; grid-row: span 2; min-height: 100%; }
+        
+        .tema-card h3 { font-family: 'Merriweather', serif; font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--branco); z-index: 2; position: relative; }
+        .tema-card p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); z-index: 2; position: relative; max-width: 90%; }
+        .tema-card .link-seta {
+            margin-top: 0.8rem; font-size: 0.8rem; font-weight: 700;
+            color: var(--rosa); z-index: 2; position: relative;
+        }
+
+        /* ROTEIROS */
+        .roteiros-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+        .roteiros-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .roteiro-card-home { background: var(--branco); border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.5rem; text-decoration: none; color: var(--cinza-texto); transition: var(--transicao); position: relative; overflow: hidden; }
+        .roteiro-card-home:hover { border-color: var(--azul-principal); box-shadow: 0 15px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
+        .roteiro-card-home span { color: var(--rosa-escuro); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.5rem;}
+        .roteiro-card-home h4 { font-family: 'Merriweather', serif; font-size: 1.2rem; color: var(--azul-profundo); margin-bottom: 0.5rem; }
+        .roteiro-card-home p { font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; }
+        .roteiro-card-home .link { color: var(--azul-principal); font-weight: 700; font-size: 0.85rem; }
+
+        /* CARDS DE LUGARES */
+        .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .card { background: var(--branco); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #E2E8F0; transition: var(--transicao); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card-img-placeholder { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .card-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-tags { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 50px; color: #fff; }
+        .card h3 { font-family: 'Merriweather', serif; font-size: 1.3rem; color: var(--azul-profundo); margin-bottom: 0.5rem; }
+        .card p { font-size: 0.9rem; color: var(--cinza-texto); line-height: 1.5; margin-bottom: 1rem; flex-grow: 1; }
+        .card .info-extra { font-size: 0.78rem; color: #64748B; background: #F8FAFC; padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; line-height: 1.5; }
+        .card .info-extra strong { color: var(--azul-profundo); }
+        .btn-saiba-mais { display: inline-block; background: #E0F2FE; color: #0369A1; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1.2rem; border-radius: 50px; text-decoration: none; transition: var(--transicao); align-self: flex-start; }
+        .btn-saiba-mais:hover { background: #BAE6FD; }
+
+        /* SEÇÃO EXPERIÊNCIAS (SVGs) */
+        .experiencias-section { background: var(--cinza-claro); padding: 6rem 10%; }
+        .experiencias-wrapper { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .experiencias-wrapper .section-desc { margin-left: auto; margin-right: auto; text-align: center; }
+        .experiencias-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .experiencia-card {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border: 1px solid #E2E8F0;
+            transition: var(--transicao);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .experiencia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: var(--azul-principal);
+        }
+        .experiencia-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.2rem;
+            color: var(--azul-principal); 
+            transition: var(--transicao);
+        }
+        .experiencia-card:hover .experiencia-icon {
+            color: var(--rosa); 
+            transform: scale(1.1);
+        }
+        .experiencia-card h4 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            color: var(--azul-profundo);
+            margin-bottom: 0.5rem;
+        }
+        .experiencia-card p {
+            font-size: 0.85rem;
+            color: var(--cinza-texto);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* QUANDO IR */
+        .quando-ir-section { padding: 6rem 10%; max-width: 1200px; margin: 0 auto; }
+        .quando-ir-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .estacao-card {
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            color: var(--branco);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .estacao-card h4 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .estacao-card .periodo {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+        .estacao-card p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0;
+            opacity: 0.95;
+        }
+        .estacao-card.verao { background: linear-gradient(135deg, #F59E0B, #EA580C); }
+        .estacao-card.outono { background: linear-gradient(135deg, #B45309, #78350F); }
+        .estacao-card.inverno { background: linear-gradient(135deg, #0369A1, #1E3A8A); }
+        .estacao-card.primavera { background: linear-gradient(135deg, #16A34A, #166534); }
+
+        /* DICAS PRÁTICAS */
+        .dicas-section { background: var(--azul-profundo); color: var(--branco); padding: 6rem 10%; }
+        .dicas-wrapper { max-width: 1200px; margin: 0 auto; }
+        .dicas-wrapper h2 { font-family: 'Merriweather', serif; font-size: 2.5rem; color: var(--branco); margin-bottom: 0.5rem; }
+        .dicas-wrapper > p { color: rgba(255,255,255,0.8); margin-bottom: 3rem; max-width: 600px; }
+        .dicas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .dica-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 1.8rem;
+        }
+        .dica-card h4 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            color: var(--rosa);
+            margin-bottom: 0.8rem;
+        }
+        .dica-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dica-card li {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            margin-bottom: 0.6rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .dica-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--rosa);
+            font-weight: 700;
+        }
+
+        /* MAPA */
+        .mapa-section { background: #F8FAFC; color: var(--azul-profundo); padding: 6rem 10%; }
+        .mapa-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;}
+        .mapa-header h2 { font-family: 'Merriweather', serif; font-size: 2.5rem; color: var(--azul-profundo); }
+        .mapa-header p { color: var(--cinza-texto); }
+        .mapa-container-home { width: 100%; height: 500px; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #E2E8F0; }
+        .mapa-container-home iframe { width: 100%; height: 100%; border: none; }
+
+        /* MOSAICO */
+        .mosaico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; height: 450px; }
+        .mosaico-item { border-radius: 16px; background-size: cover; background-position: center; position: relative; overflow: hidden; }
+        .mosaico-item.grande { grid-row: span 2; }
+
+        /* --- NOVOS AJUSTES DA SEÇÃO "A REGIÃO" --- */
+        .regiao-texto h2 {
+            margin-bottom: 0.2rem !important; /* Reduzido ao máximo */
+            line-height: 1.1; /* Aproxima as linhas do título, se ele quebrar em duas */
+        }
+        .regiao-subtitulo {
+            font-size: 1.1rem; /* Leve ajuste na fonte para harmonizar */
+            color: var(--cinza-texto);
+            margin-top: 0; /* Remove margem superior extra */
+            margin-bottom: 1.5rem; /* Mantém o espaço antes do texto principal */
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        .regiao-texto p.section-desc {
+            margin-bottom: 2rem; /* Ajusta o espaço antes do link */
+            line-height: 1.7;
+        }
+        /* ------------------------------------------- */
+
+        /* --- ALTERAÇÕES PARA FUNDO AZUL NAS SEÇÕES ROTEIROS E EXPERIÊNCIAS --- */
+        
+        /* Seção Roteiros (Fundo Azul) */
+        .roteiros-bg-azul {
+            background: var(--azul-profundo) !important;
+            max-width: 100% !important;
+        }
+        .roteiros-bg-azul .section-title-home,
+        .roteiros-bg-azul .section-desc {
+            color: var(--branco) !important;
+        }
+        .roteiros-bg-azul .roteiro-card-home {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .roteiros-bg-azul .roteiro-card-home h4 {
+            color: var(--branco);
+        }
+        .roteiros-bg-azul .roteiro-card-home p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .roteiros-bg-azul .roteiro-card-home .link {
+            color: var(--rosa);
+        }
+        .roteiros-bg-azul .roteiro-card-home:hover {
+            border-color: var(--rosa);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .roteiros-bg-azul .roteiro-card-home span {
+            color: var(--rosa); /* Ajustado para ficar visível no fundo escuro */
+        }
+
+        /* Seção Experiências (Fundo Azul) */
+        .experiencias-section {
+            background: var(--azul-profundo) !important;
+        }
+        .experiencias-wrapper .section-title-home {
+            color: var(--branco) !important;
+        }
+        .experiencias-wrapper .section-desc {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        .experiencia-card {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        }
+        .experiencia-card h4 {
+            color: var(--branco) !important;
+        }
+        .experiencia-card p {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        .experiencia-icon {
+            color: var(--rosa) !important; /* Ícone rosa para destacar no fundo escuro */
+        }
+        .experiencia-card:hover {
+            border-color: var(--rosa) !important;
+        }
+        .experiencia-card:hover .experiencia-icon {
+            color: var(--branco) !important; /* Inverte a cor no hover */
+        }
+        /* ---------------------------------------------------------------------- */
+
+        @media (max-width: 1024px) {
+            .nav-links { gap: 0.8rem; }
+            .temas-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
+            .tema-card.grande { grid-column: span 2; grid-row: span 1; }
+            .roteiros-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .grid-cards { grid-template-columns: 1fr 1fr; }
+            .experiencias-grid { grid-template-columns: repeat(2, 1fr); }
+            .quando-ir-grid { grid-template-columns: repeat(2, 1fr); }
+            .dicas-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .temas-grid { grid-template-columns: 1fr; }
+            .tema-card.grande { grid-column: span 1; }
+            .roteiros-cards { grid-template-columns: 1fr; }
+            .grid-cards { grid-template-columns: 1fr; }
+            .mosaico-grid { grid-template-columns: 1fr; height: auto; }
+            .mosaico-item { height: 250px; }
+            .mosaico-item.grande { grid-row: span 1; }
+            .experiencias-grid { grid-template-columns: 1fr; }
+            .quando-ir-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Logo do rodapé */
+.footer-logo-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #2c3e50;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <!-- TROCADO AQUI NO TOPO -->
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html" class="active">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <div class="search-modal" id="searchModal">
+        <div class="search-box-container">
+            <button class="search-close" id="closeSearch">✕</button>
+            <input type="text" id="globalSearchInput" placeholder="O que você procura?">
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <header class="hero-home">
+        <span class="hero-tag">ESPÍRITO SANTO · BRASIL</span>
+        <h1>Turismo Sul Capixaba</h1>
+        <p>Conheça as belezas, histórias e experiências da região</p>
+        <div class="hero-botoes">
+            <a href="pontos-turisticos.html" class="btn-rosa">Explore a região →</a>
+            <a href="roteiros.html" class="btn-outline-branco">📍 Ver roteiros</a>
+        </div>
+    </header>
+
+    <!-- EXPLORE POR TEMA -->
+    <section class="home-section">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <span class="section-tag">EXPLORE POR TEMA</span>
+            <h2 class="section-title-home">Uma região, muitas viagens</h2>
+            <p class="section-desc" style="margin: 0 auto;">Escolha o que combina com você: natureza, cultura, história, gastronomia e mais.</p>
+        </div>
+        
+        <div class="temas-grid">
+            <!-- 1. Pontos Turísticos -->
+            <a href="pontos-turisticos.html" class="tema-card grande" style="background-image: url('img/Foto_Cachoeira_Alta_Capa.jpg');">
+                <h3>Pontos Turísticos</h3>  
+                <p>Montanhas, trilhas, cachoeiras e mata atlântica.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 2. História -->
+            <a href="historia.html" class="tema-card" style="background-image: url('img/jece-valadao.jpg');">
+                <h3>História</h3>
+                <p>Do ouro ao mármore, passando pelos trilhos.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 3. Gastronomia -->
+            <a href="gastronomia.html" class="tema-card" style="background-image: url('img/Foto_Gastrronomia_Capa.jpg');">
+                <h3>Gastronomia</h3>
+                <p>Fogão a lenha, café e moqueca.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 4. Hospedagem -->
+            <a href="hospedagem.html" class="tema-card" style="background-image: url('img/easyhotel.jpg');">
+                <h3>Hospedagem</h3>
+                <p>Hotéis no centro e estadia rural.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 5. Personalidades -->
+            <a href="personalidades.html" class="tema-card" style="background-image: url('img/roberto-carlos.jpg');">
+                <h3>Personalidades</h3>
+                <p>Roberto Carlos, Rubem Braga e outros filhos ilustres.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 8. Entretenimento -->
+            <a href="entretenimento.html" class="tema-card" style="background-image: url('img/festa-cachoeiro.jpg');">
+                <h3>Entretenimento</h3>
+                <p>Shows, bares, teatros e lazer para a família.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 9. Eventos -->
+            <a href="eventos.html" class="tema-card" style="background-image: url('img/stone-fair.jpg');">
+                <h3>Eventos</h3>
+                <p>Festas tradicionais, feiras e calendário cultural.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+            <!-- 10. Guias Turísticos -->
+            <a href="guias-turisticos.html" class="tema-card" style="background-image: url('img/Guias_Turismo_Capa.jpg');">
+                <h3>Guias Turísticos</h3>
+                <p>Profissionais locais para tornar sua viagem inesquecível.</p>
+                <span class="link-seta">Explorar →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ROTEIROS (FUNDO AZUL APLICADO) -->
+    <section class="home-section roteiros-bg-azul">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="roteiros-grid">
+                <div>
+                    <span class="section-tag" style="color: var(--rosa);">ROTEIROS</span>
+                    <h2 class="section-title-home">Planeje sua visita</h2>
+                    <p class="section-desc">Sugestões para quem tem um dia, um fim de semana ou um interesse especial.</p>
+                    <a href="roteiros.html" class="btn-rosa" style="background: var(--rosa);">Ver todos os roteiros →</a>
+                </div>
+                <div class="roteiros-cards">
+                    <a href="roteiros.html" class="roteiro-card-home"><span></span><h4>Roteiro histórico e cultural</h4><p>Para quem ama música, literatura e arquitetura.</p><div class="link">5 paradas →</div></a>
+                    <a href="roteiros.html" class="roteiro-card-home"><span></span><h4>Roteiro de natureza e aventura</h4><p>Para quem gosta de trilhas, cachoeiras e mirantes.</p><div class="link">4 paradas →</div></a>
+                    <a href="roteiros.html" class="roteiro-card-home"><span></span><h4>Roteiro gastronômico</h4><p>Para quem viaja pelo paladar.</p><div class="link">4 paradas →</div></a>
+                    <a href="roteiros.html" class="roteiro-card-home"><span></span><h4>Um dia em Cachoeiro</h4><p>O essencial para quem está de passagem.</p><div class="link">6 paradas →</div></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LUGARES EM DESTAQUE -->
+    <section class="home-section">
+        <div class="mapa-header" style="color: var(--azul-profundo); margin-bottom: 2rem;">
+            <div>
+                <h2 class="section-title-home" style="margin-bottom: 0.5rem;">Lugares que contam a região</h2>
+                <p class="section-desc" style="margin-bottom: 0;">Da rocha mais famosa do sul capixaba à casa onde nasceu o Rei.</p>
+            </div>
+            <a href="pontos-turisticos.html" class="btn-outline-branco" style="color: var(--azul-profundo); border-color: var(--azul-profundo);">Ver todos os pontos →</a>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-img-placeholder" style="background-image: url('img/frade.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-tags"><span class="tag" style="background: #475569;">Natureza</span></div>
+                    <span style="color: var(--rosa-escuro); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block;">O CARTÃO-POSTAL QUE ENCANTA </span>
+                    <h3>Frade e a Freira</h3>
+                    <p>Formação rochosa icônica do litoral sul capixaba, com cerca de 700 m de altitude, símbolo maior da paisagem da região.</p>
+                    <div class="info-extra">
+                        <strong>Como chegar:</strong> acesso pela ES-060, próximo a Itapemirim.<br>
+                        <strong>Dica:</strong> melhor visita pela manhã, com luz favorável para fotos.
+                    </div>
+                    <a href="pontos-turisticos.html" class="btn-saiba-mais">Saiba mais ↗</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-placeholder" style="background-image: url('img/casa-roberto.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-tags"><span class="tag" style="background: #475569;">Cultura</span></div>
+                    <span style="color: var(--rosa-escuro); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block;">A CASA DA INFÂNCIA DO REI</span>
+                    <h3>Casa de Cultura Roberto Carlos</h3>
+                    <p>Casa onde Roberto Carlos nasceu e viveu a infância, aberta à visitação desde 2000 com fotos, discos e objetos do cantor.</p>
+                    <div class="info-extra">
+                        <strong>Entrada:</strong> gratuita (sujeita a confirmação).<br>
+                        <strong>Localização:</strong> Centro de Cachoeiro de Itapemirim.
+                    </div>
+                    <a href="pontos-turisticos.html" class="btn-saiba-mais">Saiba mais ↗</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-placeholder" style="background-image: url('img/ponte.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-tags"><span class="tag" style="background: #475569;">História</span></div>
+                    <span style="color: var(--rosa-escuro); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block;">AÇO INGLÊS SOBRE O RIO ITAPEMIRIM</span>
+                    <h3>Ponte de Ferro</h3>
+                    <p>Ponte ferroviária de estrutura metálica inglesa, inaugurada em 1910, hoje usada por pedestres, ciclistas e veículos leves.</p>
+                    <div class="info-extra">
+                        <strong>Dica:</strong> caminhe até o Museu Ferroviário, na antiga estação.<br>
+                        <strong>Melhor horário:</strong> fim da tarde.
+                    </div>
+                    <a href="pontos-turisticos.html" class="btn-saiba-mais">Saiba mais ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A REGIÃO -->
+    <section class="home-section" style="background: var(--branco);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;" class="regiao-texto">
+                <span class="section-tag">A REGIÃO</span>
+                <!-- AQUI ESTÃO OS AJUSTES DE ESPAÇAMENTO -->
+                <h2 class="section-title-home">Do rio às montanhas</h2>
+                <p class="regiao-subtitulo">Conheça a maior cidade do Sul do ES</p>
+                <p class="section-desc">Hoje é uma das regiões mais populosas do estado fora da Grande Vitória, polo educacional e um dos maiores centros de mármore e granito do Brasil. É também berço de Roberto Carlos, Rubem Braga e de tantos nomes que ajudaram a escrever a cultura brasileira.</p>
+                <a href="historia.html" style="color: var(--azul-principal); font-weight: 700; text-decoration: none;">Conheça a história →</a>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <div class="mosaico-grid">
+                    <div class="mosaico-item grande" style="background-image: url('img/montanha.jpg');"></div>
+                    <div class="mosaico-item" style="background-image: url('img/arvores.jpg');"></div>
+                    <div class="mosaico-item" style="background-image: url('img/biblioteca.jpg');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIÊNCIAS (FUNDO AZUL APLICADO) -->
+    <section class="experiencias-section">
+        <div class="experiencias-wrapper">
+            <span class="section-tag" style="color: var(--rosa);">EXPERIÊNCIAS</span>
+            <h2 class="section-title-home">O que fazer na região</h2>
+            <p class="section-desc">Do café na roça ao banho de cachoeira: experiências para todos os perfis.</p>
+            <div class="experiencias-grid">
+                <!-- Card 1 -->
+                <div class="experiencia-card">
+                    <svg class="experiencia-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 20h18M5 20l4.5-12L14 20M9.5 8l5 12M15 20l4-8 2 8"></path>
+                    </svg>
+                    <h4>Trilhas e cachoeiras</h4>
+                    <p>Roteiros de caminhada para todos os níveis, com guias locais.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="experiencia-card">
+                    <svg class="experiencia-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path>
+                    </svg>
+                    <h4>Café de origem</h4>
+                    <p>Visitas a propriedades rurais e degustação de cafés especiais.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="experiencia-card">
+                    <svg class="experiencia-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                    </svg>
+                    <h4>Música e cultura</h4>
+                    <p>Casas de cultura, museus e eventos ligados à música capixaba.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="experiencia-card">
+                    <svg class="experiencia-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="8" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="5" stroke-width="1.5"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 3v7m3-7v7M2 7h3m-1.5 3v11M21 3v18m0-18c-2 2-3 5-3 8h3"/>
+                    </svg>
+                    <h4>Sabores locais</h4>
+                    <p>Moqueca capixaba, fogão a lenha e doces tradicionais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUANDO IR -->
+    <section class="quando-ir-section">
+        <span class="section-tag">PLANEJAMENTO</span>
+        <h2 class="section-title-home">Quando ir a cada região</h2>
+        <p class="section-desc">Cada estação tem seu charme. Escolha a melhor época para o seu estilo de viagem.</p>
+        <div class="quando-ir-grid">
+            <div class="estacao-card verao">
+                <span class="periodo">Dez — Fev</span>
+                <h4>Verão</h4>
+                <p>Calor e chuvas rápidas. Ideal para cachoeiras e praias da região.</p>
+            </div>
+            <div class="estacao-card outono">
+                <span class="periodo">Mar — Mai</span>
+                <h4>Outono</h4>
+                <p>Temperaturas amenas e pouca chuva. Melhor época para trilhas.</p>
+            </div>
+            <div class="estacao-card inverno">
+                <span class="periodo">Jun — Ago</span>
+                <h4>Inverno</h4>
+                <p>Noites frias e dias secos. Bom para turismo rural e café.</p>
+            </div>
+            <div class="estacao-card primavera">
+                <span class="periodo">Set — Nov</span>
+                <h4>Primavera</h4>
+                <p>Clima agradável e paisagens verdes. Ótimo para fotos e passeios.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DICAS PRÁTICAS -->
+    <section class="dicas-section">
+        <div class="dicas-wrapper">
+            <span class="section-tag" style="color: var(--rosa);">ANTES DE VIAJAR</span>
+            <h2>Dicas práticas</h2>
+            <p>Informações rápidas para aproveitar melhor a região.</p>
+            <div class="dicas-grid">
+                <div class="dica-card">
+                    <h4>Como chegar</h4>
+                    <ul>
+                        <li>De carro: BR-101 ou ES-060, cerca de 2h de Vitória.</li>
+                        <li>De ônibus: linhas regulares saindo da capital.</li>
+                        <li>Aeroporto mais próximo: Eurico de Aguiar Salles (Vitória).</li>
+                    </ul>
+                </div>
+                <div class="dica-card">
+                    <h4>O que levar</h4>
+                    <ul>
+                        <li>Protetor solar e repelente para trilhas.</li>
+                        <li>Calçado confortável para caminhadas.</li>
+                        <li>Leve uma câmera ou celular para registrar os momentos.</li>
+                        <li>Leve uma garrafa de água para se manter hidratado.</li>
+                    </ul>
+                </div>
+                <div class="dica-card">
+                    <h4>Boa convivência</h4>
+                    <ul>
+                        <li>Respeite as propriedades privadas e trilhas sinalizadas.</li>
+                        <li>Não deixe lixo na natureza.</li>
+                        <li>Confirme horários de visitação antes de sair.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="mapa-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="mapa-header">
+                <div>
+                    <span class="section-tag" style="color: var(--azul-principal);">MAPA INTERATIVO</span>
+                    <h2>Onde fica cada atração</h2>
+                    <p>Clique nos marcadores para ver detalhes. Algumas localizações são aproximadas.</p>
+                </div>
+                <a href="informacoes.html" class="btn-outline-branco" style="color: var(--azul-profundo); border-color: var(--azul-profundo);">Como chegar</a>
+            </div>
+            <div class="mapa-container-home">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d119080.89745254421!2d-41.19967147808817!3d-20.80254848904169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <!-- TROCADO AQUI NO RODAPÉ -->
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | 
+            E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos do Site<span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

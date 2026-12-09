@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações e Serviços - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO ÀS OUTRAS PÁGINAS) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa) !important;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* --- TÍTULO COM ANIMAÇÃO --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 10% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 650px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           SEÇÕES GERAIS E TÍTULOS
+           ========================================== */
+        .main-container {
+            padding: 0 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-top: 4rem;
+            margin-bottom: 0.5rem;
+        }
+        .section-header h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: var(--azul-profundo);
+            margin-bottom: 0.5rem;
+        }
+        .section-header p {
+            color: var(--cinza-texto);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* EMERGÊNCIA */
+        .emergencia-card {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(127, 29, 29, 0.2);
+        }
+        .emergencia-card .icon { font-size: 3rem; }
+        .emergencia-card h3 { font-family: 'Merriweather', serif; color: #fecaca; font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .emergencia-card p { color: rgba(255,255,255,0.9); font-size: 1rem; line-height: 1.7; margin: 0; }
+        .emergencia-numeros { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+        .emergencia-numeros span { background: rgba(255,255,255,0.15); padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.3); }
+
+        /* ==========================================
+           CARDS ESTILO HOSPEDAGEM (SLIDE UP)
+           ========================================== */
+        .cards-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .cards-grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .cards-grid-container { grid-template-columns: 1fr; padding: 0; }
+        }
+
+        .hospedagem-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #1e293b;
+        }
+
+        .hospedagem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .card-bg-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+
+        .hospedagem-card:hover .card-bg-img {
+            transform: scale(1.06);
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 75%; 
+            background: linear-gradient(to top, rgba(10, 15, 30, 0.98) 0%, rgba(10, 15, 30, 0.85) 40%, transparent 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .card-main-content {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+        }
+
+        .card-main-content .tag {
+            background: var(--rosa);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 0.6rem;
+            align-self: flex-start;
+        }
+
+        .card-main-content h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+            color: #FFFFFF !important;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        .card-main-content p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.4;
+            margin-bottom: 0;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .click-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--rosa);
+            font-weight: 700;
+            margin-top: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+        }
+
+        .card-details-panel {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: var(--azul-profundo);
+            padding: 1.5rem;
+            z-index: 4;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+            border-top: 3px solid var(--rosa);
+            color: #fff;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+
+        .hospedagem-card.active .card-details-panel {
+            transform: translateY(0);
+        }
+
+        .hospedagem-card.active .card-main-content {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .card-details-panel h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--rosa);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 50%;
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .card-details-panel .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .card-details-panel .btn-maps {
+            background: var(--rosa);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .card-details-panel .btn-maps:hover {
+            background: #DB2777;
+        }
+
+        /* --- OUTRAS SEÇÕES (COMO CHEGAR, DISTÂNCIAS) --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .info-card {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .info-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--rosa); }
+        .info-card .icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+        .info-card h3 { font-family: 'Merriweather', serif; color: var(--azul-profundo); font-size: 1.4rem; margin-bottom: 1rem; }
+        .info-card p { color: var(--cinza-texto); line-height: 1.7; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        .distancias-section { background: var(--azul-profundo); color: var(--branco); padding: 3rem 10%; border-radius: 24px; margin-top: 2rem; margin-bottom: 4rem; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 2rem; }
+        .distancia-item { text-align: center; }
+        .distancia-item h4 { font-family: 'Roboto', sans-serif; font-size: 0.75rem; font-weight: 500; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+        .distancia-item p { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: var(--branco); margin: 0; }
+        .distancia-item span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--rosa); margin-top: 0.2rem; }
+
+        .mapa-container { width: 100%; height: 500px; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.15); border: 1px solid #E2E8F0; margin-bottom: 4rem; }
+        .mapa-container iframe { width: 100%; height: 100%; border: none; }
+
+        @media (max-width: 900px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .distancias-section { padding: 2rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html" class="active">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html" class="active">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">PLANEJE SUA VIAGEM</span>
+        <h1>Informações e Serviços</h1>
+        <p>Tudo o que você precisa saber para chegar, se localizar e contar com apoio durante a sua estadia.</p>
+    </header>
+
+    <main class="main-container">
+        <div class="section-header">
+            <h2>Serviços Essenciais</h2>
+            <p>Saúde, segurança e apoio ao visitante para uma estadia tranquila.</p>
+        </div>
+
+        <div class="emergencia-card">
+            <div class="icon">🚨</div>
+            <div>
+                <h3>Telefones de Emergência</h3>
+                <p>Em caso de urgência, acione imediatamente os serviços de socorro.</p>
+                <div class="emergencia-numeros">
+                    <span>SAMU: 192</span>
+                    <span>Bombeiros: 193</span>
+                    <span>Polícia Militar: 190</span>
+                    <span>Defesa Civil: 199</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- HOSPITAIS E SAÚDE (6 CARDS)                -->
+        <!-- ========================================== -->
+        <div class="section-header" style="margin-top: 3rem;">
+            <h2>Hospitais e Saúde</h2>
+            <p>A cidade conta com hospitais de referência para atendimento de urgência e emergência.</p>
+        </div>
+
+        <div class="cards-grid-container">
+            <!-- Card 1 -->
+            <div class="hospedagem-card">
+                <img src="img/santa-casa.jpg" alt="Santa Casa" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>Santa Casa de Misericórdia</h3>
+                    <p>Referência na região para atendimentos de urgência.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> R. Dr. Raulino de Oliveira, 71 - Centro</div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 2101-2121</div>
+                    <a href="https://maps.google.com/?q=Santa+Casa+de+Misericordia+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="hospedagem-card">
+                <img src="img/evangelico.jpg" alt="Hospital Evangélico" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>Hospital Evangélico</h3>
+                    <p>Atendimento médico no bairro Ferroviários.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Rua Anacleto Ramos, 55 - Ferroviários</div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3526-6166</div>
+                    <a href="https://maps.google.com/?q=Hospital+Evangelico+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="hospedagem-card">
+                <img src="img/upa.jpg" alt="UPA Marbrasa" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>UPA Marbrasa</h3>
+                    <p>Unidade de Pronto Atendimento.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> R. Horaci Amarante Matos, s/n - Marbrasa </div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3199-1152 </div>
+                    <a href="https://maps.google.com/?q=UPA+Marbrasa+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="hospedagem-card">
+                <img src="img/hifa1.jpg" alt="Hospital Infantil" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>Hospital Infantil Francisco de Assis HIFA</h3>
+                    <p>Atendimento pediátrico, maternidade e especialidades médicas.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> R. Cel. Guardiã, 100 - Centro </div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 2101-5656 </div>
+                    <a href="https://maps.google.com/?q=Hospital+Infantil+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="hospedagem-card">
+                <img src="img/hifa2.jpg" alt="Hospital Elefante Branco" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>HIFA Aquidaban</h3>
+                    <p>Referência em atendimento materno-infantil.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Av. Bolívar de Abreu, 58 - Aquidaban</div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 2101-5656</div>
+                    <a href="https://maps.google.com/?q=Hospital+Elefante+Branco+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="hospedagem-card">
+                <img src="img/ubs.jpg" alt="UBS" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Saúde</span>
+                    <h3>Unidades Básicas de Saúde</h3>
+                    <p>O município possui 32 unidades de atendimento.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">⏰</span> Segunda a sexta, das 7h às 16h</div>
+                    <div class="info-row"><span class="icon">📍</span> Diversos bairros da cidade</div>
+                    <a href="https://maps.google.com/?q=UBS+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SEGURANÇA PÚBLICA (3 CARDS)                -->
+        <!-- ========================================== -->
+        <div class="section-header" style="margin-top: 3rem;">
+            <h2>Segurança Pública</h2>
+            <p>Para ocorrências policiais e apoio à mulher.</p>
+        </div>
+
+        <div class="cards-grid-container">
+            <!-- Card 1 -->
+            <div class="hospedagem-card">
+                <img src="img/dm.jpg" alt="Delegacia da Mulher" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Segurança</span>
+                    <h3>Delegacia da Mulher</h3>
+                    <p>Apoio especializado e acolhimento.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Rua Coelho Melo, 01 - Ibitiquara</div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3526-1734</div>
+                    <div class="info-row"><span class="icon">⏰</span> 8h às 18h</div>
+                    <a href="https://maps.google.com/?q=Delegacia+da+Mulher+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="hospedagem-card">
+                <img src="img/bombeiro.jpg" alt="Corpo de Bombeiros" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Segurança</span>
+                    <h3>Corpo de Bombeiros</h3>
+                    <p>Atendimento de emergências e resgates.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Av. Francisco Mardegan, 29 - Marbrasa</div>
+                    <div class="info-row"><span class="icon">📞</span> (28) 3515-2407</div>
+                    <div class="info-row"><span class="icon">📞</span> (27) 98879-7628</div>
+                    <a href="https://maps.google.com/?q=Corpo+de+Bombeiros+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="hospedagem-card">
+                <img src="img/defesac.jpg" alt="Defesa Civil" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Segurança</span>
+                    <h3>Defesa Civil</h3>
+                    <p>Plantão para situações de risco.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📞</span> Plantão: (28) 98814-3497</div>
+                    <div class="info-row"><span class="icon">📞</span> Plantão: (28) 99958-0190</div>
+                    <a href="https://maps.google.com/?q=Defesa+Civil+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- UTILIDADES (3 CARDS)                       -->
+        <!-- ========================================== -->
+        <div class="section-header" style="margin-top: 3rem;">
+            <h2>Utilidades e Apoio</h2>
+            <p>Outros contatos e serviços úteis para quem está na cidade.</p>
+        </div>
+
+        <div class="cards-grid-container">
+            <!-- Card 1 -->
+            <div class="hospedagem-card">
+                <img src="img/prefeitura.jpg" alt="Prefeitura" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Utilidade</span>
+                    <h3>Prefeitura de Cachoeiro</h3>
+                    <p>Informações oficiais e serviços municipais.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Centro Administrativo - Cachoeiro/ES</div>
+                    <div class="info-row"><span class="icon">🌐</span> cachoeiro.es.gov.br</div>
+                    <a href="https://cachoeiro.es.gov.br" target="_blank" class="btn-maps">Acessar Site 🌐</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="hospedagem-card">
+                <img src="img/procon.jpg" alt="Procon" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Utilidade</span>
+                    <h3>Procon Municipal</h3>
+                    <p>Órgão de defesa do consumidor.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Verifique o endereço atualizado no site</div>
+                    <div class="info-row"><span class="icon">🌐</span> cachoeiro.es.gov.br</div>
+                    <a href="https://maps.google.com/?q=Procon+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="hospedagem-card">
+                <img src="img/forum.jpg" alt="Fórum" class="card-bg-img">
+                <div class="card-overlay"></div>
+                <div class="card-main-content">
+                    <span class="tag">Utilidade</span>
+                    <h3>Fórum da Comarca</h3>
+                    <p>Instalação judicial de Cachoeiro.</p>
+                    <span class="click-indicator">Clique para detalhes +</span>
+                </div>
+                <div class="card-details-panel">
+                    <h4>Informações <button class="close-btn">✕</button></h4>
+                    <div class="info-row"><span class="icon">📍</span> Av. Monte Castelo, s/n - Independência</div>
+                    <div class="info-row"><span class="icon">🌐</span> tjes.jus.br</div>
+                    <a href="https://maps.google.com/?q=Forum+Cachoeiro" target="_blank" class="btn-maps">Ver no Google Maps 🗺️</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 2: COMO CHEGAR E SE PLANEJAR -->
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Como chegar e se planejar</h2>
+            <p>Informações de acesso, melhor época e dicas para aproveitar a região.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="icon">🚗</span>
+                <h3>Acesso à Região</h3>
+                <p><strong>De carro:</strong> Cachoeiro está a aproximadamente 140 km de Vitória, capital do Espírito Santo. O acesso principal é pela BR-101, que corta a região sul do estado.</p>
+                <p><strong>De ônibus:</strong> Há linhas regulares partindo de Vitória e de outras cidades capixabas com destino ao terminal rodoviário de Cachoeiro.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">💡</span>
+                <h3>Dicas Úteis</h3>
+                <p><strong>Melhor época:</strong> Para quem busca cachoeiras e trilhas, os meses de outono e inverno (abril a setembro) oferecem temperaturas mais amenas e menor incidência de chuvas.</p>
+                <p><strong>Transporte local:</strong> O centro é relativamente compacto e pode ser explorado a pé. Para os distritos (São Vicente, Burarama), recomenda-se o uso de carro próprio ou táxi/aplicativo.</p>
+            </div>
+        </div>
+
+       
+        <!-- SEÇÃO 3: DISTÂNCIAS -->
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Distâncias</h2>
+            <p>Distâncias aproximadas de Cachoeiro de Itapemirim para outras capitais.</p>
+        </div>
+
+        <div class="distancias-section">
+            <div class="distancia-item">
+                <h4>Vitória</h4>
+                <p>140 km</p>
+                <span>≈ 2h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>Rio de Janeiro</h4>
+                <p>380 km</p>
+                <span>≈ 5h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>Belo Horizonte</h4>
+                <p>450 km</p>
+                <span>≈ 6h de carro</span>
+            </div>
+            <div class="distancia-item">
+                <h4>São Paulo</h4>
+                <p>780 km</p>
+                <span>≈ 10h de carro</span>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 4: MAPA -->
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Localização no Mapa</h2>
+            <p>Use o mapa interativo para se localizar e planejar seu roteiro pela cidade.</p>
+        </div>
+
+        <div class="mapa-container" style="margin-top: 2rem;">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d119080.89745254421!2d-41.19967147808817!3d-20.80254848904169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </main>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Script para fazer os cards deslizarem as informações
+        const hospedagemCards = document.querySelectorAll('.hospedagem-card');
+        hospedagemCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Se clicou no painel de informações mas não no botão de fechar, não faz nada
+                if(e.target.closest('.card-details-panel') && !e.target.closest('.close-btn')) return;
+                
+                // Fecha todos os outros cards antes de abrir o atual
+                hospedagemCards.forEach(c => {
+                    if (c !== this) c.classList.remove('active');
+                });
+                
+                // Alterna o card atual
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

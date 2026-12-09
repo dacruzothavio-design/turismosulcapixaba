@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO ÀS OUTRAS PÁGINAS) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa) !important;
+        }
+
+        /* --- CORREÇÃO DO TAMANHO DO LOGO NO TOPO E RODAPÉ --- */
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* HEADER PADRÃO DO SITE */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CONTAINER DO INFOGRÁFICO */
+        .infografico-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 5%;
+        }
+
+        /* INTRODUÇÃO */
+        .info-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        .info-intro h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            color: var(--azul-profundo);
+            margin-bottom: 1rem;
+        }
+        .info-intro p {
+            color: var(--cinza-texto);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* LINHA DO TEMPO INFOGRÁFICA */
+        .timeline-info {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* Linha central */
+        .timeline-info::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--rosa), var(--azul-principal));
+            transform: translateX(-50%);
+            border-radius: 4px;
+            opacity: 0.3;
+        }
+
+        /* Item da linha do tempo */
+        .timeline-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+        }
+
+        .timeline-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Metade esquerda (Ano e Ícone) */
+        .timeline-side {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding-right: 2rem;
+            text-align: right;
+        }
+        .timeline-card:nth-child(even) .timeline-side {
+            align-items: flex-start;
+            padding-right: 0;
+            padding-left: 2rem;
+            text-align: left;
+        }
+
+        .timeline-year {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--azul-profundo);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-icon {
+            font-size: 2rem;
+            background: #F0F9FF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 2px solid var(--azul-principal);
+        }
+
+        /* Metade direita (Conteúdo) */
+        .timeline-content {
+            width: 45%;
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--rosa);
+            position: relative;
+        }
+        .timeline-card:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 5px solid var(--azul-principal);
+        }
+
+        .timeline-content h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.3rem;
+            color: var(--azul-profundo);
+            margin-bottom: 0.8rem;
+        }
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--cinza-texto);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* MARCADOR CENTRAL (Bolinha) */
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--branco);
+            border: 4px solid var(--rosa);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+        }
+        .timeline-card:nth-child(even) .timeline-dot {
+            border-color: var(--azul-principal);
+            box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.2);
+        }
+
+        /* CAIXA DE DESTAQUE (DICAS) */
+        .destaque-box {
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            border-left: 4px solid var(--azul-principal);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-top: 1.2rem;
+        }
+        .destaque-box strong {
+            color: var(--azul-profundo);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .destaque-box p {
+            font-size: 0.85rem !important;
+            margin-bottom: 0.3rem !important;
+            line-height: 1.5 !important;
+        }
+
+        /* IMAGEM DESTAQUE */
+        .timeline-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            height: 180px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* RESPONSIVO (Mobile) */
+        @media (max-width: 900px) {
+            .timeline-info::before {
+                left: 20px;
+                transform: none;
+            }
+            .timeline-card, 
+            .timeline-card:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 3rem;
+                gap: 1rem;
+            }
+            .timeline-side, 
+            .timeline-card:nth-child(even) .timeline-side {
+                width: 100%;
+                align-items: flex-start;
+                padding: 0;
+                text-align: left;
+                flex-direction: row;
+                gap: 1rem;
+                align-items: center;
+            }
+            .timeline-content, 
+            .timeline-card:nth-child(even) .timeline-content {
+                width: 100%;
+                padding: 1.5rem;
+                border-left: 4px solid var(--rosa);
+                border-right: none;
+            }
+            .timeline-dot {
+                left: 20px;
+                top: 1.5rem;
+                transform: translate(-50%, 0);
+            }
+            .timeline-year { font-size: 1.8rem; }
+            .timeline-icon { width: 40px; height: 40px; font-size: 1.2rem; border-width: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html" class="active">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>Explore o Sul Capixaba</h2>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html" class="active">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">DO OURO AO MÁRMORE</span>
+        <h1>História</h1>
+        <p>Uma cidade que nasceu entre cachoeiras e se tornou um dos maiores polos econômicos do Espírito Santo.</p>
+    </header>
+
+    <main class="infografico-container">
+        <div class="info-intro">
+            <h2>A evolução em um olhar</h2>
+            <p>Navegue pela história da região de forma visual. Do contato com os povos originários até a consolidação do mármore e do granito, cada fase transformou a paisagem e a cultura do Sul Capixaba.</p>
+        </div>
+
+        <section class="timeline-info">
+            
+            <!-- ITEM 1 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">Séc. XVIII</div>
+                    <div class="timeline-icon">🌱</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Ocupação do Território</h3>
+                    <img src="img/Indigena_puri.jpg" alt="Indigena puri" class="timeline-img">
+                    <p>A região era habitada por povos indígenas (Puris e Botocudos) antes da chegada dos colonizadores. O vale do Rio Itapemirim era caminho estratégico e ponto de coleta de água.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1812</div>
+                    <div class="timeline-icon">⛏️</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>O Começo da Ocupação</h3>
+                    <p>Atraído pelo ouro de Castelo, o governador Francisco Alberto Rubim incentiva a ocupação do vale. O povoamento cresce onde o rio formava pequenas cachoeiras — origem do nome da cidade.</p>
+                    <div class="destaque-box">
+                        <strong>💡 Dica de Guia</strong>
+                        <p>Um passeio a pé pelo centro histórico de Cachoeiro revela essa lógica: a cidade cresceu de costas para o rio, mas foi ele quem definiu sua identidade.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1846-1856</div>
+                    <div class="timeline-icon">🏘️</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Presença e Povoamento</h3>
+                    <img src="img/cachoeiro_antigo.jpg" alt="Cachoeiro Antigo" class="timeline-img">
+                    <p>A primeira casa da cidade é erguida no Bairro Baiminas (1846). Dez anos depois, a criação da freguesia São Pedro do Cachoeiro de Itapemirim consolida o povoamento inicial.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">Séc. XIX</div>
+                    <div class="timeline-icon">☕</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Açúcar e Café</h3>
+                    <p>Os engenhos de cana-de-açúcar dão lugar à cultura cafeeira, que se torna o motor econômico do sul capixaba na segunda metade do século, transformando Cachoeiro em um grande entreposto comercial.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 5 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1867</div>
+                    <div class="timeline-icon">🏛️</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Emancipação Política</h3>
+                    <p>O distrito se desmembra de Itapemirim e eleva-se à categoria de município, recebendo o nome oficial de São Pedro do Cachoeiro de Itapemirim.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 6 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1887</div>
+                    <div class="timeline-icon">🚂</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Trilhos e a Primeira Ponte</h3>
+                    <img src="img/ponte_ferro_antigo.jpg" alt="Ponte Ferro Antigo" class="timeline-img">
+                    <p>Chegam os primeiros trilhos da Leopoldina Railway e é erguida a primeira ponte sobre o Rio Itapemirim, integrando definitivamente a cidade ao restante da província.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 7 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1903-1910</div>
+                    <div class="timeline-icon">🌉</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Estação Ferroviária e Ponte de Ferro</h3>
+                    <img src="img/museu-ferroviario.jpg" alt="Ponte de Ferro" class="timeline-img">
+                    <p>Inauguração da Estação (1903) e da Ponte de Ferro (1910), estrutura metálica inglesa que impulsionou o escoamento do café. A estação hoje abriga o Museu Ferroviário Domingos Lage.</p>
+                    <div class="destaque-box">
+                        <strong>📍 Visite Hoje</strong>
+                        <p>O Museu preserva registros, documentos e equipamentos originais. A Ponte de Ferro continua ativa para pedestres e ciclistas. <strong>Entrada gratuita.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 8 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1908-1912</div>
+                    <div class="timeline-icon">👤</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Uma Cachoeira no Governo</h3>
+                    <p>O cachoeirense Jerônimo Monteiro assume o governo do Estado do Espírito Santo, deixando um legado de obras em infraestrutura e avanços na educação capixaba.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 9 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1939-1942</div>
+                    <div class="timeline-icon">📉</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Fim do Ciclo do Café</h3>
+                    <p>Geadas severas e quebras na Bolsa de Nova York desestruturam a economia cafeeira. A cidade é forçada a diversificar sua produção, voltando-se para as rochas ornamentais.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 10 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">1949-1966</div>
+                    <div class="timeline-icon">🛤️</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Fim da Linha Férrea</h3>
+                    <img src="img/ultimo_trem.jpg" alt="Ultimo Trem" class="timeline-img">
+                    <p>A Estrada de Ferro Leopoldina encerra suas atividades no trecho, marcando o fim de um ciclo ferroviário. A antiga estação é preservada e transformada em museu décadas depois.</p>
+                </div>
+            </div>
+
+            <!-- ITEM 11 -->
+            <div class="timeline-card">
+                <div class="timeline-side">
+                    <div class="timeline-year">Séc. XX - Hoje</div>
+                    <div class="timeline-icon">💎</div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>O Mármore e o Granito</h3>
+                    <img src="img/marmore_granito.jpg" alt="Marmore Granito" class="timeline-img">
+                    <p>A cidade consolida-se como um dos maiores centros de beneficiamento de rochas ornamentais do Brasil, tornando-se um polo educacional, econômico e cultural do Sul Capixaba.</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

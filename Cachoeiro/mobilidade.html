@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobilidade e Transporte - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU --- */
+        .nav-links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+        .nav-links li a { font-size: 0.85rem; text-decoration: none; color: var(--branco); font-weight: 500; transition: var(--transicao); }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--rosa) !important; }
+
+        .navbar .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+        .logo-img { width: 45px !important; height: 45px !important; border-radius: 50%; object-fit: cover; background-color: transparent; flex-shrink: 0; }
+        .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+        .footer-logo-img { width: 50px !important; height: 50px !important; border-radius: 50%; object-fit: cover; background-color: transparent; flex-shrink: 0; }
+
+        /* HEADER ANIMADO */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco); padding: 9rem 5% 5rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .page-hero::before {
+            content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%); pointer-events: none;
+        }
+        .page-hero .hero-tag { display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; color: var(--rosa) !important; margin-bottom: 1rem; position: relative; z-index: 2; }
+        .page-hero .hero-tag::after { content: ''; display: block; width: 40px; height: 2px; background: var(--rosa); margin: 0.8rem auto 0; border-radius: 2px; }
+        .page-hero h1 { font-family: 'Merriweather', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); margin-bottom: 1.5rem; color: #FFFFFF !important; text-shadow: 0 4px 20px rgba(0,0,0,0.3); position: relative; z-index: 2; animation: fadeInDown 0.8s ease-out; }
+        .page-hero p { max-width: 650px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem; position: relative; z-index: 2; animation: fadeInUp 0.8s ease-out 0.2s both; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CONTEÚDO */
+        .info-section { padding: 4rem 5%; width: 100%; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-family: 'Merriweather', serif; font-size: 1.8rem; color: var(--azul-profundo); margin-bottom: 1.5rem; text-align: center; }
+
+        /* --- LAYOUT DE CARDS COM IMAGENS --- */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+
+        .modern-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .modern-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+        /* Container da Imagem */
+        .card-image {
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            background-color: #1e293b; /* Cor de fundo caso a imagem não carregue */
+        }
+
+        /* A Imagem real */
+        .card-img-file {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        /* Degradê escuro por cima da imagem para o texto ficar legível */
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.5) 100%);
+            z-index: 2;
+        }
+
+        .card-tag {
+            background: var(--rosa);
+            color: #FFF;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 3; /* Fica acima do degradê */
+        }
+
+        .card-image h3 {
+            color: #FFF;
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.2;
+            position: relative;
+            z-index: 3; /* Fica acima do degradê */
+        }
+
+        /* Corpo do card */
+        .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-body p { color: var(--cinza-texto); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+        .card-body p strong { color: var(--azul-profundo); }
+        .card-list { list-style: none; padding: 0; margin: 0 0 1.5rem 0; flex-grow: 1; }
+        .card-list li { font-size: 0.85rem; color: var(--cinza-texto); padding: 0.4rem 0; border-bottom: 1px dashed #E2E8F0; display: flex; align-items: flex-start; gap: 8px; }
+        .card-list li::before { content: '📍'; font-size: 0.8rem; margin-top: 2px; }
+        .card-list li:last-child { border-bottom: none; }
+
+        /* Botões */
+        .card-actions { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+        .btn-card { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1.2rem; border-radius: 30px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: var(--transicao); flex: 1; text-align: center; }
+        .btn-primary { background: var(--rosa); color: #FFF; }
+        .btn-primary:hover { background: #db2777; color: #FFF; }
+        .btn-secondary { background: #F1F5F9; color: var(--azul-profundo); }
+        .btn-secondary:hover { background: #E2E8F0; }
+
+        .highlight-card { border: 2px solid var(--rosa); }
+
+        @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>Capital Secreta do Mundo</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html" class="active">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <header class="page-hero">
+        <span class="hero-tag">COMO SE LOCOMOVER</span>
+        <h1>Mobilidade e Transporte</h1>
+        <p>Informações sobre ônibus, aplicativos, táxis e como circular pela cidade e região.</p>
+    </header>
+
+    <section class="info-section">
+
+        <!-- ÔNIBUS -->
+        <h2 class="section-title">Ônibus Intermunicipal e Interestadual</h2>
+        <div class="cards-grid">
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/viacao-real.jpg" alt="Ônibus Viação Real Ita" class="card-img-file">
+                    <span class="card-tag">Intermunicipal</span>
+                    <h3>Viação Real Ita</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Principal operadora do interior sul-capixaba.</strong></p>
+                    <p>Destinos: Castelo, Vargem Alta, Guaçuí, Alegre, Muqui, Mimoso do Sul, Bom Jesus do Norte, Atílio Vivácqua, Presidente Kennedy, Marataízes.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Real Ita" class="btn-card btn-primary">Detalhes</a>
+                        <a href="http://www.viacaorealita.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/sudeste.jpg" alt="Ônibus Viação Sudeste" class="card-img-file">
+                    <span class="card-tag">Intermunicipal</span>
+                    <h3>Viação Sudeste</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Ligação com a capital e litoral.</strong></p>
+                    <p>Destinos: Guarapari, Anchieta, Alfredo Chaves e outros municípios do Sul capixaba.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Sudeste" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://www.viacaosudeste.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/planeta.jpg" alt="Ônibus Viação Planeta" class="card-img-file">
+                    <span class="card-tag">Intermunicipal</span>
+                    <h3>Viação Planeta</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mais de 7 décadas de atuação.</strong></p>
+                    <p>Destinos: Vitória, Guarapari, Piúma, Iconha, Marataízes e cidades da região do Caparaó.</p>
+                    <p><strong>Rota Vitória x Cachoeiro:</strong> ~22 partidas diárias, duração de 2h18.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Planeta" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://viacaoplaneta.queropassagem.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/alvorada.jpg" alt="Ônibus Viação Alvorada" class="card-img-file">
+                    <span class="card-tag">Intermunicipal</span>
+                    <h3>Viação Alvorada</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Conexões regionais.</strong></p>
+                    <p>Destaque para a rota entre Cachoeiro de Itapemirim e Alfredo Chaves. Atendimento regular entre comunidades do interior e polos regionais.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Alvorada" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://viacaoalvorada.com/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/aguia-branca.jpg" alt="Ônibus Águia Branca" class="card-img-file">
+                    <span class="card-tag">Interestadual</span>
+                    <h3>Águia Branca</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Uma das maiores do país.</strong></p>
+                    <p>Destinos: Rio de Janeiro, Niterói e, a partir de 2026, ampliação na malha nacional interestadual (assumindo linhas da antiga Itapemirim).</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Aguia Branca" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://www.aguiabranca.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/itapemirim.jpg" alt="Ônibus Nova Itapemirim" class="card-img-file">
+                    <span class="card-tag">Interestadual</span>
+                    <h3>Nova Itapemirim</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Ícone nacional em transição.</strong></p>
+                    <p>Destinos: Rio de Janeiro, São Paulo e conexões nacionais. Atualmente em processo de transição operacional judicial.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Itapemirim" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://www.novaitapemirim.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/rio-doce.jpg" alt="Ônibus Viação Rio Doce" class="card-img-file">
+                    <span class="card-tag">Interestadual</span>
+                    <h3>Viação Rio Doce</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Ligação com Minas Gerais.</strong></p>
+                    <p>Destinos: Governador Valadares, Ipatinga, Caratinga (MG) e trechos no Rio de Janeiro.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Rio Doce" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://viacao-riodoce.queropassagem.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/gontijo.jpg" alt="Ônibus Gontijo" class="card-img-file">
+                    <span class="card-tag">Interestadual</span>
+                    <h3>Gontijo</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Conexões para todo o Brasil.</strong></p>
+                    <p>Destinos: Belo Horizonte (MG) e conexões para o Nordeste e Centro-Oeste.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Gontijo" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://queropassagem.com.br/auto-viacao-gontijo" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/uniao.jpg" alt="Ônibus Expresso União" class="card-img-file">
+                    <span class="card-tag">Interestadual</span>
+                    <h3>Expresso União</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Rotas de ligação interestadual.</strong></p>
+                    <p>Destinos: Rio de Janeiro e São Paulo.</p>
+                    <div class="card-actions">
+                        <a href="detalhes-viacao.html?viacao=Uniao" class="btn-card btn-primary">Detalhes</a>
+                        <a href="https://www.expressouniao.com.br/" target="_blank" class="btn-card btn-secondary">Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APLICATIVOS -->
+        <h2 class="section-title">Aplicativos de Transporte e Mobilidade</h2>
+        <div class="cards-grid">
+            <div class="modern-card highlight-card">
+                <div class="card-image">
+                    <img src="img/ponto-cachoeiro.jpg" alt="App Ponto Cachoeiro" class="card-img-file">
+                    <span class="card-tag">App Oficial</span>
+                    <h3>Ponto Cachoeiro</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>O aplicativo oficial do transporte público de Cachoeiro.</strong></p>
+                    <p>Acompanhe em tempo real a localização dos ônibus, consulte horários e planeje sua viagem pelo sistema municipal.</p>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.dataci.pontocachoeirobeta&hl=pt_BR" target="_blank" class="btn-card btn-primary">Baixar App 📲</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/uber.jpg" alt="Uber" class="card-img-file">
+                    <span class="card-tag">Carro de App</span>
+                    <h3>Uber</h3>
+                </div>
+                <div class="card-body">
+                    <p>Disponível em Cachoeiro 24 horas por dia. A opção mais comum é o <strong>UberX</strong>, com preço definido antes da viagem.</p>
+                    <div class="card-actions">
+                        <a href="https://www.uber.com/ride" target="_blank" class="btn-card btn-primary">Acessar Uber</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/99.jpg" alt="App 99" class="card-img-file">
+                    <span class="card-tag">Carro de App</span>
+                    <h3>99</h3>
+                </div>
+                <div class="card-body">
+                    <p>Alternativa popular para corridas na cidade. Oferece diferentes categorias de veículos e promoções frequentes.</p>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.taxis99&hl=pt_BR" target="_blank" class="btn-card btn-primary">Baixar App 📲</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/real-mob.jpg" alt="Real Mob" class="card-img-file">
+                    <span class="card-tag">Carro de App</span>
+                    <h3>Real Mob</h3>
+                </div>
+                <div class="card-body">
+                    <p>Aplicativo de mobilidade urbana ligado ao Grupo Real. Opção local para solicitar corridas com facilidade.</p>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=br.com.devbase.realmob&hl=pt_BR" target="_blank" class="btn-card btn-primary">Baixar App 📲</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/ubiz.jpg" alt="Ubiz Car" class="card-img-file">
+                    <span class="card-tag">Carro de App</span>
+                    <h3>Ubiz Car</h3>
+                </div>
+                <div class="card-body">
+                    <p>Aplicativo de transporte com opções de corridas na região, ideal para quem busca alternativas aos grandes apps.</p>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=br.com.ubizcarbahia.passenger.drivermachine&hl=pt_BR" target="_blank" class="btn-card btn-primary">Baixar App 📲</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/mob10.jpg" alt="Mob 10" class="card-img-file">
+                    <span class="card-tag">Carro de App</span>
+                    <h3>Mob 10</h3>
+                </div>
+                <div class="card-body">
+                    <p>Plataforma de mobilidade para chamar veículos de forma rápida e segura na cidade e região.</p>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.mobapps.client.mobi10app&hl=pt_BR" target="_blank" class="btn-card btn-primary">Baixar App 📲</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOCADORAS -->
+        <h2 class="section-title">Agências Locadoras de Veículos</h2>
+        <div class="cards-grid">
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/localiza.jpg" alt="Localiza" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Localiza</h3>
+                </div>
+                <div class="card-body">
+                    <p>Maior rede de aluguel de carros da América Latina. Ideal para retirada rápida a poucos metros do terminal rodoviário.</p>
+                    <ul class="card-list">
+                        <li>Av. Francisco Lacerda de Aguiar, 382 – Paraíso</li>
+                        <li>Contato: 0800 979 2020 | (28) 3511-1088</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://localiza.com" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/rbr.jpg" alt="Rede Brasil" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Rede Brasil (RBR)</h3>
+                </div>
+                <div class="card-body">
+                    <p>Forte atuação no ES com locação diária, pacotes promocionais e terceirização de frotas corporativas.</p>
+                    <ul class="card-list">
+                        <li>Av. José Félix Chein, 540 (Linha Vermelha) – Jardim América</li>
+                        <li>Contato: 0800 024 4040 | (28) 3522-0000</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://rbr.com.br" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/real-loc.jpg" alt="Real Loc" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Real Loc</h3>
+                </div>
+                <div class="card-body">
+                    <p>Braço de locação do tradicional Grupo Real. Atende locação diária, mensal, corporativa e motoristas de aplicativo.</p>
+                    <ul class="card-list">
+                        <li>Av. Jones dos Santos Neves, 428-B – Parque das Laranjeiras</li>
+                        <li>Contato: (28) 99275-6543</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://realoc.com.br" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/top-prime.jpg" alt="Top Prime" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Top Prime</h3>
+                </div>
+                <div class="card-body">
+                    <p>Bases integradas em Cachoeiro, Marataízes e Castelo. Carros econômicos, automáticos, SUVs e 7 lugares.</p>
+                    <ul class="card-list">
+                        <li>Av. Jones dos Santos Neves, 660 – Parque das Laranjeiras</li>
+                        <li>Contato: (28) 2018-1342 | 0800 590 0479</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://topprimelocadora.com.br" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/uniloc.jpg" alt="Uniloc" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Uniloc</h3>
+                </div>
+                <div class="card-body">
+                    <p>Mais de 25 anos no mercado. Referência em locação de vans (15 e 20 lugares), transporte empresarial e eventos.</p>
+                    <ul class="card-list">
+                        <li>Rua das Palmeiras, 81 – Alto Amarelo</li>
+                        <li>Contato: (28) 99969-7188 (24h)</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://uniloc.lovable.app" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card">
+                <div class="card-image">
+                    <img src="img/soares-locacao.jpg" alt="Soares Locação de Van" class="card-img-file">
+                    <span class="card-tag">Locadora</span>
+                    <h3>Soares Locação</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Locação de vans e automóveis com motorista.</strong> Transporte executivo, viagens pelo ES, traslados, receptivos e atendimento corporativo.</p>
+                    <ul class="card-list">
+                        <li>R. Lucínia Braga Machado, 162 - Abelardo Ferreira Machado</li>
+                        <li>Contato: (28) 99881-5383</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="https://api.whatsapp.com/send/?phone=5528998815383&text&type=phone_number&app_absent=0" target="_blank" class="btn-card btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

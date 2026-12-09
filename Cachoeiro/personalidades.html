@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalidades - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO AO INDEX) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa);
+        }
+
+        /* --- AJUSTE DO LOGO NO TOPO E RODAPÉ --- */
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* --- HERO --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 10% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 { 
+            font-family: 'Merriweather', serif; 
+            font-size: clamp(2.8rem, 6vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p { 
+            max-width: 650px; 
+            margin: 0 auto; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid de Personalidades */
+        .perso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            padding: 4rem 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 460px;
+            perspective: 1200px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flip-card-front {
+            background-color: var(--azul-suave);
+            border: 1px solid var(--azul-medio);
+        }
+
+        .flip-card-front .img-placeholder {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flip-card-front .img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .flip-card:hover .flip-card-front .img-placeholder img {
+            transform: scale(1.05);
+        }
+
+        .flip-card-front .nome-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.35), transparent);
+            color: #fff;
+            text-align: left;
+            z-index: 2;
+        }
+
+        /* ALTERAÇÃO AQUI: Nome branco na frente do card */
+        .flip-card-front .nome-overlay h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin: 0;
+            color: #ffffff !important; /* Força a cor branca */
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6); /* Sombra para garantir leitura */
+        }
+
+        .flip-card-front .nome-overlay span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-top: 0.25rem;
+            color: #ffffff; /* Garante que a profissão também seja branca */
+        }
+
+        .flip-card-back {
+            background: var(--azul-profundo);
+            color: var(--branco);
+            transform: rotateY(180deg);
+            padding: 2.5rem 2rem;
+            justify-content: center;
+            text-align: left;
+        }
+
+        /* Nome branco no verso */
+        .flip-card-back h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            color: #ffffff; 
+        }
+
+        .flip-card-back .bio-sub {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1rem;
+        }
+
+        .flip-card-back p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 0.9rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        @media (max-width: 600px) {
+            .perso-grid { padding: 3rem 5%; gap: 1.8rem; }
+            .flip-card { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html" class="active">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html" class="active">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">FILHOS ILUSTRES</span>
+        <h1>Personalidades</h1>
+        <p>Escritores, cantores, poetas e artistas que levaram o nome de Cachoeiro de Itapemirim para o mundo.</p>
+    </header>
+
+    <!-- CARDS EM ORDEM ALFABÉTICA -->
+    <section class="perso-grid">
+        
+        <!-- 1. Anderson Freire -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/anderson-freire.jpg" alt="Anderson Freire">
+                        <div class="nome-overlay">
+                            <h3>Anderson Freire</h3>
+                            <span>Cantor gospel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Voz da Música Gospel</h3>
+                    <span class="bio-sub">Nascido em 1979</span>
+                    <p>Anderson Freire é cantor e compositor gospel, nascido em Cachoeiro de Itapemirim. É um dos nomes mais importantes da música cristã contemporânea brasileira, com canções que alcançam milhões de ouvintes.</p>
+                    <p>Seu trabalho mistura fé, esperança e superação, conquistando fãs em todo o país.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Carlos Imperial -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/carlos-imperial.jpg" alt="Carlos Imperial">
+                        <div class="nome-overlay">
+                            <h3>Carlos Imperial</h3>
+                            <span>Produtor e apresentador</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Rei da Noite</h3>
+                    <span class="bio-sub">1932 – 1992</span>
+                    <p>Nascido em Cachoeiro de Itapemirim, Carlos Imperial foi produtor musical, compositor, apresentador e empresário. Figura central da noite carioca, lançou e impulsionou diversos artistas da música brasileira.</p>
+                    <p>Foi responsável por revelar nomes importantes da Jovem Guarda e da MPB.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Charles Fricks -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/charles-fricks.jpg" alt="Charles Fricks">
+                        <div class="nome-overlay">
+                            <h3>Charles Fricks</h3>
+                            <span>Ator</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Talento no Palco e na TV</h3>
+                    <span class="bio-sub">Nascido em 1975</span>
+                    <p>Charles Fricks é ator de teatro, cinema e televisão. Nascido em Cachoeiro de Itapemirim, destacou-se em produções nacionais, integrando elencos de séries e novelas de grande repercussão.</p>
+                    <p>Sua versatilidade e presença de palco o tornaram um dos atores capixabas de maior destaque na atualidade.</p>
+                </div>
+            </div>
+        </div>
+        <!-- 5. Jece Valadão -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/jece-valadao.jpg" alt="Jece Valadão">
+                        <div class="nome-overlay">
+                            <h3>Jece Valadão</h3>
+                            <span>Ator e diretor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Ator</h3>
+                    <span class="bio-sub">1930 – 2006</span>
+                    <p>Jece Valadão foi ator, diretor e produtor de cinema e televisão. Nascido em Cachoeiro de Itapemirim, tornou-se um dos nomes mais marcantes do cinema nacional, com uma carreira intensa e polêmica.</p>
+                    <p>Atuou em dezenas de filmes e novelas, sendo lembrado por sua personalidade forte e talento dramático.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Luz del Fuego -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/luz-del-fuego.jpg" alt="Luz del Fuego">
+                        <div class="nome-overlay">
+                            <h3>Luz del Fuego</h3>
+                            <span>Atriz e dançarina</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Ícone da Liberdade</h3>
+                    <span class="bio-sub">1922 – 1967</span>
+                    <p>Nascida em Cachoeiro de Itapemirim, Luz del Fuego foi atriz, dançarina e militante feminista. Ficou famosa por desafiar os costumes da época com suas apresentações ousadas e por seu ativismo em defesa da liberdade feminina.</p>
+                    <p>É considerada uma precursora do empoderamento feminino no Brasil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Maurílio Coelho -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/maurilio-coelho.jpg" alt="Maurílio Coelho">
+                        <div class="nome-overlay">
+                            <h3>Maurílio Coelho</h3>
+                            <span>Artesão</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Mestre da Fábrica de Pios</h3>
+                    <span class="bio-sub">Artesão local</span>
+                    <p>Maurílio Coelho é um importante artesão de Cachoeiro de Itapemirim, reconhecido pelo seu trabalho na tradicional Fábrica de Pios. Seu ofício mantém viva uma prática cultural e rural muito forte na região.</p>
+                    <p>Através da produção artesanal em madeira, ele compartilha a história e a cultura local com visitantes e turistas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Newton Braga -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/newton-braga.jpg" alt="Newton Braga">
+                        <div class="nome-overlay">
+                            <h3>Newton Braga</h3>
+                            <span>Poeta e jornalista</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Poeta</h3>
+                    <span class="bio-sub">Nascido em 1911</span>
+                    <p>Newton Braga foi poeta, jornalista e teatrólogo, irmão de Rubem Braga. Nascido em Cachoeiro de Itapemirim, destacou-se na literatura capixaba e brasileira, com uma obra marcada pela sensibilidade e pelo amor à terra natal.</p>
+                    <p>É patrono de uma das cadeiras da Academia Capixaba de Letras e Artes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Raul Sampaio -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/raul-sampaio.jpg" alt="Raul Sampaio">
+                        <div class="nome-overlay">
+                            <h3>Raul Sampaio</h3>
+                            <span>Cantor e compositor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Voz da Música Capixaba</h3>
+                    <span class="bio-sub">Nascido em 1930</span>
+                    <p>Raul Sampaio é cantor, compositor e instrumentista, nascido em Cachoeiro de Itapemirim. Autor de clássicos da música brasileira, teve canções gravadas por grandes intérpretes e é uma referência da cultura musical do Espírito Santo.</p>
+                    <p>Sua obra valoriza as raízes e a paisagem do interior capixaba.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Ricardo Ferraz -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/ricardo-ferraz.jpg" alt="Ricardo Ferraz">
+                        <div class="nome-overlay">
+                            <h3>Ricardo Ferraz</h3>
+                            <span>Cartunista</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Humor e Traço</h3>
+                    <span class="bio-sub">Artista visual</span>
+                    <p>Ricardo Ferraz é um talentoso cartunista capixaba. Com traços marcantes e um olhar crítico e bem-humorado, ele retrata o cotidiano e as figuras da região, ganhando destaque no cenário artístico.</p>
+                    <p>Seu trabalho traz leveza e reflexão, sendo uma importante expressão cultural do Espírito Santo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Roberto Carlos -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/roberto-carlos.jpg" alt="Roberto Carlos">
+                        <div class="nome-overlay">
+                            <h3>Roberto Carlos</h3>
+                            <span>Cantor e compositor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Rei</h3>
+                    <span class="bio-sub">Nascido em 1941</span>
+                    <p>Nascido em Cachoeiro de Itapemirim em 19 de abril de 1941, Roberto Carlos é um dos maiores ícones da música brasileira. Sua infância na cidade é preservada na Casa de Cultura que leva seu nome.</p>
+                    <p>O cantor mantém uma relação de carinho com sua terra natal, tendo realizado shows comemorativos na cidade.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Rubem Braga -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/rubem-braga.jpg" alt="Rubem Braga">
+                        <div class="nome-overlay">
+                            <h3>Rubem Braga</h3>
+                            <span>Cronista</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Mestre da Crônica</h3>
+                    <span class="bio-sub">Nascido em 1913</span>
+                    <p>Um dos maiores cronistas da literatura brasileira, Rubem Braga nasceu em Cachoeiro em 1913. Em seu livro "Recado de Primavera", escreveu a célebre frase: "Nasci, modéstia à parte, em Cachoeiro de Itapemirim".</p>
+                    <p>Sua obra imortalizou a cidade e o Rio Itapemirim em crônicas que misturam memória e lirismo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Sérgio Sampaio -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="img-placeholder">
+                        <img src="img/sergio-sampaio.jpg" alt="Sérgio Sampaio">
+                        <div class="nome-overlay">
+                            <h3>Sérgio Sampaio</h3>
+                            <span>Cantor e compositor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>O Cantor e Compositor</h3>
+                    <span class="bio-sub">1947 – 1994</span>
+                    <p>Sérgio Sampaio foi um importante cantor e compositor brasileiro, conhecido por sua obra singular e poética. Nascido em Cachoeiro, é lembrado como um dos artistas mais inventivos de sua geração.</p>
+                    <p>Sua música mistura ironia, crítica social e lirismo, sendo redescoberta por novas gerações.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <!-- TROCADO AQUI NO RODAPÉ -->
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: cachoeiro@es.senac.br</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>

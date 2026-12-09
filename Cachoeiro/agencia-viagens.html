@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agências de Viagens - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- AJUSTES DO MENU (IDÊNTICO ÀS OUTRAS PÁGINAS) --- */
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 500;
+            transition: var(--transicao);
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--rosa) !important;
+        }
+
+        /* --- LOGO NO TOPO E RODAPÉ --- */
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo-img {
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+
+        /* --- HERO --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-escuro) 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--branco);
+            padding: 9rem 10% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--rosa) !important;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero .hero-tag::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .page-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .page-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TÍTULOS DAS SEÇÕES --- */
+        .secao-titulo {
+            text-align: center;
+            padding: 4rem 10% 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .secao-titulo h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--azul-profundo);
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            margin: 0 0 0.6rem 0;
+        }
+        .secao-titulo h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--rosa);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .secao-titulo p {
+            color: var(--cinza-texto, #475569);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* --- GRID --- */
+        .perso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            padding: 2.5rem 10% 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 440px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+        .flip-card.tall { height: 470px; }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Frente: logo da agência + barra com o nome */
+        .flip-card-front { background-color: var(--azul-profundo); }
+
+        .flip-card-front .logo-area {
+            flex: none;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: calc(100% - 90px);
+            background-color: var(--logo-bg, #fff);
+            overflow: hidden;
+            position: relative;
+        }
+        /* A imagem preenche toda a área, sem faixas nas bordas */
+        .flip-card-front .agencia-logo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .flip-card-front .nome-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--azul-profundo);
+            color: var(--branco);
+            padding: 0.8rem 1.2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .flip-card-front .nome-bar h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.15rem;
+            line-height: 1.3;
+            margin: 0 0 0.35rem 0;
+            color: var(--branco);
+        }
+        .flip-card-front .nome-bar span {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--rosa);
+            font-weight: 700;
+        }
+
+        /* Verso: informações */
+        .flip-card-back {
+            background: var(--azul-profundo);
+            color: var(--branco);
+            transform: rotateY(180deg);
+            padding: 1.6rem 1.3rem;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0.6rem;
+        }
+        .flip-card-back h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            line-height: 1.3;
+            margin: 0 0 0.1rem 0;
+            color: var(--rosa);
+            text-align: center;
+        }
+        .flip-card-back .bio-sub {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+        .info-linha {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            text-align: left;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: rgba(255,255,255,0.92);
+        }
+        .info-linha span { flex-shrink: 0; }
+        .info-linha p { margin: 0; }
+        .em-breve {
+            margin: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .guia-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.65rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: var(--transicao);
+            word-break: break-word;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            cursor: pointer;
+        }
+        .guia-btn.tel { background: #25D366; color: #fff; }
+        .guia-btn.tel:hover { background: #1EBE5A; }
+        .guia-btn.site { background: rgba(255,255,255,0.12); color: #fff; }
+        .guia-btn.site:hover { background: rgba(255,255,255,0.22); }
+        .guia-btn.maps { background: var(--rosa); color: #fff; }
+        .guia-btn.maps:hover { background: #DB2777; }
+        .guia-btn.insta { background: linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%); color: #fff; }
+        .guia-btn.insta:hover { filter: brightness(1.12); }
+
+        /* Ícones dos botões */
+        .guia-btn.tel::before { content: '📞'; }
+        .guia-btn.site::before { content: '🌐'; }
+        .guia-btn.maps::before { content: '🗺️'; }
+        .guia-btn.insta::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            background-color: currentColor;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            -webkit-mask-position: center; mask-position: center;
+            -webkit-mask-size: contain; mask-size: contain;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='black'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='black'/%3E%3C/svg%3E");
+        }
+
+        /* --- FAZ OS LINKS DO VERSO FUNCIONAREM AO CLICAR --- */
+        .flip-card-back { pointer-events: none; }
+        .flip-card-front { pointer-events: auto; }
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-front { pointer-events: none; }
+            .flip-card:hover .flip-card-back { pointer-events: auto; }
+        }
+        .flip-card.flipped .flip-card-front { pointer-events: none; }
+        .flip-card.flipped .flip-card-back { pointer-events: auto; }
+
+        @media (max-width: 600px) {
+            .secao-titulo { padding: 3rem 5% 0; }
+            .perso-grid { padding: 2rem 5% 3rem; gap: 1.8rem; }
+            .flip-card { height: 430px; }
+            .flip-card.tall { height: 470px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-solid" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="logo-img">
+            <div class="footer-logo-text">
+                <h3>Turismo Sul Capixaba</h3>
+                <span>Capital Secreta do Mundo</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html" class="active">Agências de Viagens</a></li>
+        </ul>
+
+        <button class="nav-search-btn" id="searchBtn">🔍 Pesquisar</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><h2>Explore o Sul Capixaba</h2><button class="mobile-menu-close" id="mobileMenuClose">✕</button></div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="pontos-turisticos.html">Pontos Turísticos</a></li>
+            <li><a href="personalidades.html">Personalidades</a></li>
+            <li><a href="gastronomia.html">Gastronomia</a></li>
+            <li><a href="hospedagem.html">Hospedagem</a></li>
+            <li><a href="historia.html">História</a></li>
+            <li><a href="roteiros.html">Roteiros</a></li>
+            <li><a href="informacoes.html">Informações e Serviços</a></li>
+            <li><a href="mobilidade.html">Mobilidade</a></li>
+            <li><a href="entretenimento.html">Entretenimento</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="guias-turisticos.html">Guias de Turismo</a></li>
+            <li><a href="agencia-viagens.html" class="active">Agências de Viagens</a></li>
+        </ul>
+    </aside>
+
+    <header class="page-hero">
+        <span class="hero-tag">PLANEJE SUA VIAGEM</span>
+        <h1>Agências de Viagens</h1>
+        <p>Encontre agências em Cachoeiro de Itapemirim para organizar passeios, pacotes e viagens, com atendimento na cidade ou pelas redes sociais.</p>
+    </header>
+
+    <div class="secao-titulo">
+        <h2>Agências em Cachoeiro de Itapemirim</h2>
+        <p>Passe o mouse (ou toque) no cartão para ver endereço, horário e contatos.</p>
+    </div>
+
+    <section class="perso-grid">
+        <!-- Agência 1 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/luzytur.jpg" alt="Logo Luzytur Viagens e Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Luzytur Viagens e Turismo</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Luzytur Viagens e Turismo</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Rua Octavio Guimarães, 70 – Gilberto Machado</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 9h às 18h; sábados, 8h30 às 13h</p></div>
+                    <a href="tel:+5528999119907" class="guia-btn tel">(28) 99911-9907</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Octavio%20Guimar%C3%A3es%2C%2070%20-%20Gilberto%20Machado%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 2 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#0a8a1f">
+                        <img class="agencia-logo" src="img/ecotour.jpg" alt="Logo Eco Tour Brasil" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Eco Tour Brasil</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Eco Tour Brasil</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Avenida Cristiano Dias Lopes, 60 – Gilberto Machado</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 8h às 18h</p></div>
+                    <a href="tel:+5528999180182" class="guia-btn tel">(28) 99918-0182</a>
+                    <a href="tel:+552835210182" class="guia-btn tel">(28) 3521-0182</a>
+                    <a href="https://www.ecotourbrasil.com.br" target="_blank" rel="noopener" class="guia-btn site">ecotourbrasil.com.br</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Avenida%20Cristiano%20Dias%20Lopes%2C%2060%20-%20Gilberto%20Machado%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 3 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#d2ab98">
+                        <img class="agencia-logo" src="img/ap.jpg" alt="Logo AP Viagens &amp; Eventos" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>AP Viagens &amp; Eventos</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>AP Viagens &amp; Eventos</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Rua Costa Pereira, 234 – Amarelo</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 8h30 às 18h</p></div>
+                    <a href="tel:+5528999205035" class="guia-btn tel">(28) 99920-5035</a>
+                    <a href="http://apviagens.com" target="_blank" rel="noopener" class="guia-btn site">apviagens.com</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Costa%20Pereira%2C%20234%20-%20Amarelo%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 4 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/cvc.jpg" alt="Logo CVC Perim Center" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>CVC Perim Center</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>CVC Perim Center</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Avenida Jones dos Santos Neves, 1372 – Loja 43 – Perim Center</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sábado, 9h às 21h</p></div>
+                    <a href="tel:+552835268882" class="guia-btn tel">(28) 3526-8882</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Avenida%20Jones%20dos%20Santos%20Neves%2C%201372%20-%20Loja%2043%20-%20Perim%20Center%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 5 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#34406b">
+                        <img class="agencia-logo" src="img/itatur.jpg" alt="Logo Itatur Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Itatur Turismo</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Itatur Turismo</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Rua Dr. Jairo de Matos Pereira, 41 – Santo Antônio</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 8h30 às 18h</p></div>
+                    <a href="tel:+5528992522228" class="guia-btn tel">(28) 99252-2228</a>
+                    <a href="https://www.itaturturismo.com.br" target="_blank" rel="noopener" class="guia-btn site">itaturturismo.com.br</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Dr.%20Jairo%20de%20Matos%20Pereira%2C%2041%20-%20Santo%20Ant%C3%B4nio%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 6 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/realize.jpg" alt="Logo Realize Viagens" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Realize Viagens</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Realize Viagens</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Rua José Rosa Machado, 16 – Abelardo Machado</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 8h às 18h</p></div>
+                    <a href="tel:+5528999510603" class="guia-btn tel">(28) 99951-0603</a>
+                    <a href="https://www.realizeviagens-es.com.br" target="_blank" rel="noopener" class="guia-btn site">realizeviagens-es.com.br</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Jos%C3%A9%20Rosa%20Machado%2C%2016%20-%20Abelardo%20Machado%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agência 7 -->
+        <div class="flip-card tall">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#f4d9cf">
+                        <img class="agencia-logo" src="img/dealtour.jpg" alt="Logo Deal Viagens" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Deal Viagens</h3>
+                        <span>Agência de Viagens</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Deal Viagens</h3>
+                    <span class="bio-sub">Informações</span>
+                    <div class="info-linha"><span>📍</span><p>Rua Agostinho Madureira, 56 – Gilberto Machado</p></div>
+                    <div class="info-linha"><span>⏰</span><p>Segunda a sexta, 9h às 18h</p></div>
+                    <a href="tel:+5528992985131" class="guia-btn tel">(28) 99298-5131</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Agostinho%20Madureira%2C%2056%20-%20Gilberto%20Machado%2C%20Cachoeiro%20de%20Itapemirim%2C%20ES" target="_blank" rel="noopener" class="guia-btn maps">Ver no Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="secao-titulo">
+        <h2>Agências de viagens online</h2>
+        <p>Fale com essas agências pelas redes sociais.</p>
+    </div>
+
+    <section class="perso-grid">
+        <!-- Online 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/emersontour.jpg" alt="Logo Emerson Tour" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Emerson Tour</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Emerson Tour</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/emersoncostaviagenseturismo/" target="_blank" rel="noopener" class="guia-btn insta">@emersoncostaviagenseturismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/cristianotur.jpg" alt="Logo Cristiantur Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Cristiantur Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Cristiantur Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/cristiantur.turismo/" target="_blank" rel="noopener" class="guia-btn insta">@cristiantur.turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/FASSATOUR.jpg" alt="Logo Fassa Tour" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Fassa Tour</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Fassa Tour</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/edison_fassarella/" target="_blank" rel="noopener" class="guia-btn insta">@edison_fassarella</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#001b3f">
+                        <img class="agencia-logo" src="img/viatorum.jpg" alt="Logo Viatorum Viagens" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Viatorum Viagens</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Viatorum Viagens</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/viatorumviagens/" target="_blank" rel="noopener" class="guia-btn insta">@viatorumviagens</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 5 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/l3turismo.jpg" alt="Logo L3 Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>L3 Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>L3 Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/l3turismo/" target="_blank" rel="noopener" class="guia-btn insta">@l3turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 6 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/sonhajar.jpg" alt="Logo Sonhajar Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Sonhajar Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Sonhajar Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/sonhajarturismo/" target="_blank" rel="noopener" class="guia-btn insta">@sonhajarturismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 7 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/caminhadas_trilhas.jpg" alt="Logo ONG Caminhadas e Trilhas" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>ONG Caminhadas e Trilhas</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>ONG Caminhadas e Trilhas</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/ongcaminhadasetrilhas/" target="_blank" rel="noopener" class="guia-btn insta">@ongcaminhadasetrilhas</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 8 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#1e293b">
+                        <img class="agencia-logo" src="img/PAULINHOPASSEIOS.jpg" alt="Logo Paulinho Passeios Espírito Santo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Paulinho Passeios Espírito Santo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Paulinho Passeios Espírito Santo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/paulinhopasseiosespiritosanto/" target="_blank" rel="noopener" class="guia-btn insta">@paulinhopasseiosespiritosanto</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 9 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/silencio_de_maria.jpg" alt="Logo Silêncio de Maria" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Silêncio de Maria</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Silêncio de Maria</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/silenciodemariaeventoseturismo/" target="_blank" rel="noopener" class="guia-btn insta">@silenciodemariaeventoseturismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 10 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#ffffff">
+                        <img class="agencia-logo" src="img/don_quixote.jpg" alt="Logo Don Quixote Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Don Quixote Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Don Quixote Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/don_quixote_tur/" target="_blank" rel="noopener" class="guia-btn insta">@don_quixote_tur</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 11 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#e8651a">
+                        <img class="agencia-logo" src="img/DAGOSTIINI.jpg" alt="Logo D&#x27;Agostini Viagens e Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>D&#x27;Agostini Viagens e Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>D&#x27;Agostini Viagens e Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/dagostini_turismo/" target="_blank" rel="noopener" class="guia-btn insta">@dagostini_turismo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Online 12 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="logo-area" style="--logo-bg:#f3ebe0">
+                        <img class="agencia-logo" src="img/baioco.jpg" alt="Logo Baioco Turismo" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="nome-bar">
+                        <h3>Baioco Turismo</h3>
+                        <span>Agência Online</span>
+                    </div>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Baioco Turismo</h3>
+                    <span class="bio-sub">Rede social</span>
+                    <a href="https://www.instagram.com/baiocoturismo/" target="_blank" rel="noopener" class="guia-btn insta">@baiocoturismo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-new">
+        <div class="footer-new-grid">
+            <div class="footer-new-brand">
+                <div class="footer-logo">
+                    <img src="img/logo.jpg" alt="Logo Turismo Sul Capixaba" class="footer-logo-img">
+                    <div class="footer-logo-text"><h3>Turismo Sul Capixaba</h3><span>PORTAL TURÍSTICO</span></div>
+                </div>
+                <p>Um convite para conhecer as montanhas, a história, a música e o sabor do Sul do Espírito Santo.</p>
+            </div>
+            <div>
+                <h4 class="footer-new-title">LINKS RÁPIDOS</h4>
+                <ul class="footer-links-grid">
+                    <li><a href="index.html">Início</a></li><li><a href="gastronomia.html">Gastronomia</a></li><li><a href="roteiros.html">Roteiros</a></li><li><a href="informacoes.html">Informações e Serviços</a></li><li><a href="pontos-turisticos.html">Pontos turísticos</a></li><li><a href="personalidades.html">Personalidades</a></li><li><a href="hospedagem.html">Hospedagem</a></li><li><a href="historia.html">História</a></li><li><a href="#">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-contato">
+                <h4 class="footer-new-title">CONTATO</h4>
+                <p><strong>SENAC</strong> — Serviço Nacional de Aprendizagem Comercial</p>
+                <p>Rua Moreira, nº 29/39 – Bairro Independência, Cachoeiro de Itapemirim/ES.</p>
+                <a href="https://www.es.senac.br" target="_blank" class="destaque">Site do Senac ES</a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Telefone: (28) 3526-9350 | E-mail: agentedeviagenssenac@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-new-bottom">
+            <p>© 2026 Turismo Sul Capixaba. Todos os direitos reservados.</p>
+            <div class="creditos-wrap">
+                <button type="button" class="btn-creditos" id="btnCreditos" aria-expanded="false" aria-controls="creditosPanel">
+                    Créditos <span class="seta">▲</span>
+                </button>
+                <div class="creditos-panel" id="creditosPanel">
+                    <a href="https://www.instagram.com/_othavio.cruz" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @_othavio.cruz
+                    </a>
+                    <a href="https://www.instagram.com/crmastella" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @crmastella
+                    </a>
+                    <a href="https://www.instagram.com/guilherme.sfelipe" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        @guilherme.sfelipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // No celular (sem hover), o card vira ao tocar
+        if (window.matchMedia('(hover: none)').matches) {
+            document.querySelectorAll('.flip-card').forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) return;
+                    card.classList.toggle('flipped');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

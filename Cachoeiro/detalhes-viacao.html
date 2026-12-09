@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Viação - Turismo Sul Capixaba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: #F8FAFC;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;       /* centraliza na vertical */
+            justify-content: center;   /* centraliza na horizontal */
+            padding: 2rem 1rem;
+        }
+
+        /* Botão Fechar (X) */
+        .btn-close {
+            position: fixed; top: 20px; right: 20px; background: var(--azul-profundo); color: white; border: none;
+            width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; z-index: 100;
+        }
+        .btn-close:hover { background: var(--rosa); transform: scale(1.05); }
+
+        /* Card: mesma altura para todas as viações */
+        .detalhe-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #FFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            min-height: 680px;         /* altura padrão igual para todos */
+        }
+
+        /* Imagem à esquerda */
+        .detalhe-imagem {
+            flex: 1;
+            position: relative;
+            min-height: 300px;
+            background-color: #1e293b;
+        }
+        .detalhe-imagem img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Conteúdo à direita */
+        .detalhe-conteudo {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;   /* texto centralizado na vertical */
+        }
+        .tag-tipo { background: #E0F2FE; color: #0369A1; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 6px 12px; border-radius: 20px; align-self: flex-start; margin-bottom: 1rem; letter-spacing: 1px; }
+        .detalhe-conteudo h1 { font-family: 'Merriweather', serif; font-size: 2.5rem; color: var(--azul-profundo); margin-top: 0; margin-bottom: 1.5rem; }
+        .detalhe-conteudo p { color: var(--cinza-texto); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+        .info-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+        .info-box { background: #F8FAFC; border-left: 4px solid #3B82F6; padding: 1rem; border-radius: 8px; font-size: 0.9rem; color: var(--cinza-texto); }
+
+        @media (max-width: 900px) {
+            body { align-items: flex-start; padding: 1rem; }
+            .detalhe-container { flex-direction: column; min-height: auto; margin: 3.5rem 0 1rem; }
+            .detalhe-imagem { min-height: 260px; flex: none; }
+            .detalhe-conteudo { padding: 2rem; }
+            .info-boxes { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-close" onclick="window.history.back()" title="Voltar">✕</button>
+
+    <div class="detalhe-container">
+        <!-- Imagem Dinâmica -->
+        <div class="detalhe-imagem">
+            <img id="imgViacao" src="" alt="Imagem da Viação">
+        </div>
+
+        <div class="detalhe-conteudo">
+            <span class="tag-tipo" id="tagTipo">Viação</span>
+            <h1 id="tituloViacao">Carregando...</h1>
+            <p id="textoHistoria">Carregando informações...</p>
+            
+            <div class="info-boxes" id="infoBoxes"></div>
+        </div>
+    </div>
+
+    <script>
+        // Dados adicionados com a propriedade 'imagem' correspondente
+        const dadosViacoes = {
+            "Real Ita": {
+                tipo: "Intermunicipal / Regional",
+                historia: "Sua origem remonta a 1956, quando o empresário Hilário Mucelini deixou a sociedade inicial da Itapemirim levando 11 ônibus usados para fundar sua própria operação regional. Oficializada como Viação Real Ita Ltda. em 11 de dezembro de 1962, em Cachoeiro de Itapemirim. Desde janeiro de 2025, a empresa incorporou também as linhas rodoviárias regulares da antiga Costa Sul Transportes, consolidando-se como a principal operadora do interior sul-capixaba.",
+                destinos: "Castelo, Vargem Alta, Guaçuí, Alegre, Muqui, Mimoso do Sul, Bom Jesus do Norte, Atílio Vivácqua, Presidente Kennedy, Marataízes.",
+                sede: "Cachoeiro de Itapemirim - ES",
+                imagem: "img/real-d.jpg" // Substitua pelo caminho real
+            },
+            "Sudeste": {
+                tipo: "Intermunicipal",
+                historia: "Fundada em junho de 1992 em Marataízes como parte do antigo Grupo Itapemirim, nasceu com o foco de interligar os municípios do Sul do Espírito Santo entre si e à capital. Em 1999, foi adquirida pelo Grupo Flecha Branca, transferindo sua sede operacional para Cachoeiro de Itapemirim e passando por um amplo processo de modernização e expansão de rotas.",
+                destinos: "Guarapari, Anchieta, Alfredo Chaves e outros municípios do Sul capixaba.",
+                sede: "Cachoeiro de Itapemirim - ES",
+                imagem: "img/onibus-sudeste.jpg"
+            },
+            "Planeta": {
+                tipo: "Intermunicipal",
+                historia: "Fundada em 1951 por Floriano Rangel Mendonça, em Cariacica (ES), a Viação Planeta soma mais de sete décadas de atuação no transporte rodoviário capixaba. Tornou-se referência na ligação entre a Grande Vitória e o litoral e interior sul do estado, operando serviços nas categorias convencional e executiva.",
+                destinos: "Vitória, Guarapari, Piúma, Iconha, Marataízes e cidades da região do Caparaó.",
+                sede: "Cariacica - ES",
+                imagem: "img/planeta-d.jpg"
+            },
+            "Alvorada": {
+                tipo: "Intermunicipal",
+                historia: "Empresa tradicional do transporte intermunicipal capixaba com foco em trajetos de curta e média distância, mantendo o atendimento regular entre comunidades do interior e polos regionais do Sul do Espírito Santo.",
+                destinos: "Conexões regionais, com destaque para a rota entre Cachoeiro de Itapemirim e Alfredo Chaves.",
+                sede: "Espírito Santo",
+                imagem: "img/alvorada-d.jpg"
+            },
+            "Aguia Branca": {
+                tipo: "Interestadual",
+                historia: "Fundada em 1946 em Colatina (ES) por Carlos Chieppe — que trocou um caminhão de café por seu primeiro ônibus —, a Águia Branca cresceu até se tornar um dos maiores conglomerados de transporte e logística do país. Em dezembro de 2026, a empresa iniciou o processo autorizado pela Justiça para assumir a operação das linhas interestaduais da antiga Itapemirim/Kaissara.",
+                destinos: "Rio de Janeiro, Niterói e ampliação na malha nacional interestadual.",
+                sede: "Colatina - ES",
+                imagem: "img/aguiab-d.jpg"
+            },
+            "Itapemirim": {
+                tipo: "Interestadual",
+                historia: "Nascida oficialmente em Cachoeiro de Itapemirim em 4 de julho de 1953, fundada pelo ex-combatente Camilo Cola, a Viação Itapemirim tornou-se um ícone nacional com seus tradicionais ônibus amarelos, chegando a ser a maior empresa rodoviária da América Latina. Após processos de recuperação judicial e arrendamento da operação à Suzantur (sob o nome Nova Itapemirim) a partir de 2023, suas linhas entraram em fase de transição judicial para a Viação Águia Branca em dezembro de 2026.",
+                destinos: "Rio de Janeiro, São Paulo e conexões nacionais.",
+                sede: "Cachoeiro de Itapemirim - ES (Histórica)",
+                imagem: "img/nitapemirim-d.jpg"
+            },
+            "Rio Doce": {
+                tipo: "Interestadual",
+                historia: "Fundada em 1959 em Caratinga (MG), consolidou-se como uma das principais viações do Leste mineiro, construindo uma malha estratégica que liga o interior de Minas Gerais ao litoral e ao sul do Espírito Santo.",
+                destinos: "Governador Valadares, Ipatinga, Caratinga (MG) e trechos no Rio de Janeiro.",
+                sede: "Caratinga - MG",
+                imagem: "img/rdoce-d.jpg"
+            },
+            "Gontijo": {
+                tipo: "Interestadual",
+                historia: "Criada em 1943 por Abílio Gontijo em Carmo do Paranaíba (MG), começou com uma jardineira no interior mineiro e expandiu-se até formar uma das maiores malhas rodoviárias do Brasil, conectando o Sudeste a praticamente todas as regiões do país.",
+                destinos: "Belo Horizonte (MG) e conexões para o Nordeste e Centro-Oeste.",
+                sede: "Carmo do Paranaíba - MG",
+                imagem: "img/gontijo-d.jpg"
+            },
+            "Uniao": {
+                tipo: "Interestadual",
+                historia: "Fundada em Patrocínio (MG) na década de 1950, a empresa expandiu sua atuação pelo Triângulo Mineiro, Goiás e Sudeste, passando a integrar grandes corredores interestaduais que ligam Minas Gerais, Espírito Santo, Rio de Janeiro e São Paulo.",
+                destinos: "Rio de Janeiro e São Paulo.",
+                sede: "Patrocínio - MG",
+                imagem: "img/uniao-d.jpg"
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const nomeViacao = urlParams.get('viacao');
+
+        if (nomeViacao && dadosViacoes[nomeViacao]) {
+            const dados = dadosViacoes[nomeViacao];
+            
+            document.getElementById('imgViacao').src = dados.imagem;
+            document.getElementById('tagTipo').innerText = dados.tipo;
+            document.getElementById('tituloViacao').innerText = "Viação " + nomeViacao;
+            document.getElementById('textoHistoria').innerText = dados.historia;
+            
+            document.getElementById('infoBoxes').innerHTML = `
+                <div class="info-box">
+                    <strong>Principais Destinos:</strong><br>
+                    ${dados.destinos}
+                </div>
+                <div class="info-box">
+                    <strong>Origem/Sede:</strong><br>
+                    ${dados.sede}
+                </div>
+            `;
+        } else {
+            document.getElementById('tituloViacao').innerText = "Viação não encontrada";
+            document.getElementById('textoHistoria').innerText = "Não encontramos detalhes para esta empresa.";
+            document.getElementById('infoBoxes').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
