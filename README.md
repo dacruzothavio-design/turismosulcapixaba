@@ -1,2 +1,0 @@
-# turismosulcapixaba
-site de turismo
