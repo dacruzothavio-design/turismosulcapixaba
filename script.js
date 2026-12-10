@@ -1,5 +1,69 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // ===== Garante o menu hambúrguer em TODAS as páginas =====
+    // Se a página não tiver o botão ☰ ou o menu lateral, eles são criados aqui.
+    (function garantirMenuMobile() {
+        const nav = document.querySelector('.navbar') || document.querySelector('nav');
+        if (!nav) return;
+
+        const paginas = [
+            ['index.html', 'Início'],
+            ['pontos-turisticos.html', 'Pontos Turísticos'],
+            ['personalidades.html', 'Personalidades'],
+            ['gastronomia.html', 'Gastronomia'],
+            ['hospedagem.html', 'Hospedagem'],
+            ['historia.html', 'História'],
+            ['roteiros.html', 'Roteiros'],
+            ['informacoes.html', 'Informações e Serviços'],
+            ['mobilidade.html', 'Mobilidade'],
+            ['entretenimento.html', 'Entretenimento'],
+            ['eventos.html', 'Eventos'],
+            ['guias-turisticos.html', 'Guias de Turismo'],
+            ['agencia-viagens.html', 'Agências de Viagens']
+        ];
+
+        // Página atual (para marcar o item ativo no menu)
+        const atual = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+        // Botão ☰
+        if (!document.getElementById('menuToggle')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'menu-toggle';
+            btn.id = 'menuToggle';
+            btn.setAttribute('aria-label', 'Abrir menu');
+            btn.textContent = '☰';
+            nav.appendChild(btn);
+        }
+
+        // Fundo escuro atrás do menu
+        if (!document.getElementById('mobileMenuOverlay')) {
+            const overlay = document.createElement('div');
+            overlay.className = 'mobile-menu-overlay';
+            overlay.id = 'mobileMenuOverlay';
+            document.body.appendChild(overlay);
+        }
+
+        // Menu lateral
+        if (!document.getElementById('mobileMenu')) {
+            const itens = paginas.map(function (p) {
+                const ativo = (p[0] === atual) ? ' class="active"' : '';
+                return '<li><a href="' + p[0] + '"' + ativo + '>' + p[1] + '</a></li>';
+            }).join('');
+
+            const aside = document.createElement('aside');
+            aside.className = 'mobile-menu';
+            aside.id = 'mobileMenu';
+            aside.innerHTML =
+                '<div class="mobile-menu-header">' +
+                    '<h2>Explore o Sul Capixaba</h2>' +
+                    '<button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu">✕</button>' +
+                '</div>' +
+                '<ul class="mobile-menu-list">' + itens + '</ul>';
+            document.body.appendChild(aside);
+        }
+    })();
+
     // ===== Navbar: efeito ao rolar =====
     const navbar = document.getElementById('navbar');
     if (navbar) {

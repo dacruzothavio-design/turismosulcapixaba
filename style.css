@@ -512,3 +512,84 @@ section { padding: 4rem 5%; }
 .search-results::-webkit-scrollbar {
     display: none;
 }
+
+/* =========================================================
+   AJUSTES RESPONSIVOS (menu hambúrguer, imagens e celular)
+   ========================================================= */
+
+/* 1) Imagens nunca estouram a largura da tela */
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+
+/* 2) Fotos de fundo dos cards sempre preenchem o espaço sem deformar */
+.card-img-placeholder,
+.tema-card,
+.mosaico-item {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 3) MENU: hambúrguer aparece em telas menores que 1500px.
+   O !important é necessário porque o index.html tem um <style> próprio
+   que estava reativando o menu de links no modo "computador" do celular. */
+@media (max-width: 1500px) {
+    .nav-links { display: none !important; }
+    .menu-toggle { display: block !important; }
+    .nav-search-btn { margin-left: auto; margin-right: 1rem; }
+}
+
+/* Menu lateral com altura certa nos celulares (barra do navegador) */
+.mobile-menu,
+.mobile-menu-overlay { height: 100vh; height: 100dvh; }
+.mobile-menu { max-width: 85vw; }
+
+/* 4) TABLET E CELULAR */
+@media (max-width: 1024px) {
+    /* Cards de tema: todos com altura decente (o "grande" estava ficando mais baixo) */
+    .temas-grid .tema-card { min-height: 220px; }
+    .temas-grid .tema-card.grande { min-height: 280px; }
+}
+
+/* Tablet: o último card ocupa a linha inteira, sem deixar buraco */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .temas-grid .tema-card:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+    /* Menos espaço lateral e vertical nas seções */
+    section.home-section,
+    section.experiencias-section,
+    section.quando-ir-section,
+    section.dicas-section,
+    section.mapa-section { padding: 3.5rem 5%; }
+
+    /* Capa: não corta a foto de um lado só e não fica altona demais */
+    header.hero-home {
+        height: auto;
+        min-height: 560px;
+        padding: 110px 6% 60px;
+        background-position: 70% center !important;
+    }
+
+    /* Títulos em tamanho de celular */
+    section .section-title-home { font-size: 1.8rem; }
+    section.mapa-section .mapa-header h2,
+    section.dicas-section .dicas-wrapper h2 { font-size: 1.8rem; }
+    section .section-desc { font-size: 1rem; margin-bottom: 2rem; }
+
+    /* Cards */
+    .temas-grid .tema-card { padding: 1.5rem; }
+    .card-img-placeholder { height: 190px; }
+
+    /* Mapa mais baixo no celular */
+    section.mapa-section .mapa-container-home { height: 350px; }
+}
+
+/* 5) CELULARES PEQUENOS: barra do topo compacta */
+@media (max-width: 600px) {
+    .navbar { padding: 0 4%; }
+    .navbar .logo-img { width: 40px; height: 40px; }
+    .navbar .footer-logo-text h3 { font-size: 1rem; }
+    .navbar .footer-logo-text span { font-size: 0.55rem; }
+}
