@@ -593,3 +593,86 @@ img { height: auto; }
     .navbar .footer-logo-text h3 { font-size: 1rem; }
     .navbar .footer-logo-text span { font-size: 0.55rem; }
 }
+
+/* =========================================================
+   CORREÇÕES: cards que viram, imagens e roteiros
+   ========================================================= */
+
+/* A) Texto de cabeça pra baixo nos cards que viram (bug do Safari/iPhone):
+   o nome da frente aparecia espelhado por cima do verso. */
+.flip-card-inner,
+.foto-flip-inner {
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+}
+.flip-card-front,
+.foto-front {
+    -webkit-transform: rotateY(0deg);
+    transform: rotateY(0deg);
+}
+.flip-card-front *,
+.foto-front * {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.flip-card-front::after {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+/* Garantia extra: some o conteúdo da frente na metade da virada */
+.flip-card-front > *,
+.foto-front > * {
+    transition: opacity 0s linear 0.35s;
+}
+.flip-card:hover .flip-card-front > *,
+.flip-card.flipped .flip-card-front > *,
+.foto-flip:hover .foto-front > *,
+.foto-flip.flipped .foto-front > * {
+    opacity: 0;
+}
+
+/* B) Pontos Turísticos: a imagem encolhia numa faixa fina no celular
+   (o flex do desktop vencia a altura). Aqui ela volta ao tamanho certo. */
+@media (max-width: 900px) {
+    .ponto-item .ponto-img {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 350px;
+    }
+    .ponto-item .ponto-info {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    .ponto-item .ponto-img { height: 280px; }
+}
+
+/* C) Roteiros: texto do verso das fotos não cabia e ficava cortado */
+@media (max-width: 900px) {
+    .foto-flip { height: 250px; }
+    .foto-back {
+        padding: 1rem 0.8rem;
+        gap: 0.35rem;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+    .foto-back > :first-child { margin-top: auto; }
+    .foto-back > :last-child { margin-bottom: auto; }
+    .foto-back h5 { font-size: 0.95rem; line-height: 1.25; }
+    .foto-back p { font-size: 0.78rem; line-height: 1.4; }
+    .foto-hora { font-size: 0.85rem; padding: 0.2rem 0.8rem; }
+}
+
+/* D) Versos dos cards (Personalidades, Guias, Agências) com texto longo:
+   começa do topo, rola se precisar e não corta mais */
+@media (max-width: 600px) {
+    .flip-card .flip-card-back {
+        padding: 1.4rem 1.2rem;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+    .flip-card .flip-card-back > :first-child { margin-top: auto; }
+    .flip-card .flip-card-back > :last-child { margin-bottom: auto; }
+    .flip-card .flip-card-back p { font-size: 0.85rem; line-height: 1.5; }
+}
