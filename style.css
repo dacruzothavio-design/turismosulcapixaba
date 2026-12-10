@@ -130,18 +130,6 @@ h1, h2, h3, h4, h5, h6 {
     flex-wrap: nowrap;
 }
 
-.nav-links li a {
-    color: rgba(255, 255, 255, 0.8);
-    text-decoration: none;
-    font-size: 0.8rem; /* Fonte levemente menor */
-    font-weight: 500;
-    position: relative;
-    padding: 0.5rem 0;
-    transition: color 0.3s ease;
-    white-space: nowrap; /* Impede quebra de linha no nome do link */
-}
-
-/* Efeito da linha rosa que cresce */
 /* =========================================
    EFEITO DOS LINKS DO MENU
    ========================================= */
@@ -598,37 +586,70 @@ img { height: auto; }
    CORREÇÕES: cards que viram, imagens e roteiros
    ========================================================= */
 
-/* A) Texto de cabeça pra baixo nos cards que viram (bug do Safari/iPhone):
-   o nome da frente aparecia espelhado por cima do verso. */
+/* A) CARDS QUE VIRAM (Personalidades, Guias, Agências, Roteiros)
+   - Frente e verso escondem a "parte de trás" de si mesmos (corrige o texto
+     espelhado/de cabeça pra baixo no Safari/iPhone).
+   - NÃO esconde mais o conteúdo da frente com opacity (isso deixava o card
+     azul vazio depois de desvirar).
+   - Computador: vira com o mouse.
+   - Celular: vira SÓ ao tocar (o :hover gruda no iPhone, então é ignorado). */
 .flip-card-inner,
 .foto-flip-inner {
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
 }
 .flip-card-front,
+.flip-card-back,
+.foto-front,
+.foto-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.flip-card-front,
 .foto-front {
     -webkit-transform: rotateY(0deg);
     transform: rotateY(0deg);
 }
-.flip-card-front *,
-.foto-front * {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+.flip-card-back,
+.foto-back {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
 }
-.flip-card-front::after {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+
+/* Toque na tela: o card inteiro é "clicável" (necessário no iPhone/Safari
+   para o toque contar como clique) e some o destaque cinza do toque */
+.flip-card,
+.foto-flip {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
-/* Garantia extra: some o conteúdo da frente na metade da virada */
-.flip-card-front > *,
-.foto-front > * {
-    transition: opacity 0s linear 0.35s;
+
+/* Computador (tem mouse): vira ao passar o mouse */
+@media (hover: hover) and (pointer: fine) {
+    .flip-card:hover .flip-card-inner,
+    .foto-flip:hover .foto-flip-inner {
+        -webkit-transform: rotateY(180deg);
+        transform: rotateY(180deg);
+    }
 }
-.flip-card:hover .flip-card-front > *,
-.flip-card.flipped .flip-card-front > *,
-.foto-flip:hover .foto-front > *,
-.foto-flip.flipped .foto-front > * {
-    opacity: 0;
+
+/* Celular / tablet (toque): ignora o :hover que gruda, vira só ao tocar */
+@media (hover: none), (pointer: coarse) {
+    .flip-card:hover .flip-card-inner,
+    .foto-flip:hover .foto-flip-inner {
+        -webkit-transform: none !important;
+        transform: none !important;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .foto-flip.flipped .foto-flip-inner {
+        -webkit-transform: rotateY(180deg) !important;
+        transform: rotateY(180deg) !important;
+    }
+    /* Garantia: a frente (foto + nome) NUNCA fica invisível */
+    .flip-card-front > *,
+    .foto-front > * {
+        opacity: 1 !important;
+    }
 }
 
 /* B) Pontos Turísticos: a imagem encolhia numa faixa fina no celular
