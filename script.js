@@ -359,12 +359,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ===== Cards que viram: toque no celular =====
-    // Personalidades só virava com :hover (que "gruda" no celular). Aqui vira ao tocar.
-    if (window.matchMedia('(hover: none)').matches && document.querySelector('.perso-grid')) {
-        document.querySelectorAll('.flip-card').forEach(function (card) {
+    // ===== Cards que viram: toque no celular (TODAS as páginas) =====
+    // No celular o :hover "gruda", então o card só vira ao tocar.
+    // Vale para Personalidades, Guias de Turismo, Agências e Roteiros.
+    if (window.matchMedia('(hover: none)').matches) {
+        document.querySelectorAll('.flip-card, .foto-flip').forEach(function (card) {
             card.addEventListener('click', function (e) {
-                if (e.target.closest('a')) return;
+                if (e.target.closest('a')) return; // links dentro do card funcionam normal
                 card.classList.toggle('flipped');
             });
         });

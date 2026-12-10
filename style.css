@@ -130,18 +130,6 @@ h1, h2, h3, h4, h5, h6 {
     flex-wrap: nowrap;
 }
 
-.nav-links li a {
-    color: rgba(255, 255, 255, 0.8);
-    text-decoration: none;
-    font-size: 0.8rem; /* Fonte levemente menor */
-    font-weight: 500;
-    position: relative;
-    padding: 0.5rem 0;
-    transition: color 0.3s ease;
-    white-space: nowrap; /* Impede quebra de linha no nome do link */
-}
-
-/* Efeito da linha rosa que cresce */
 /* =========================================
    EFEITO DOS LINKS DO MENU
    ========================================= */
@@ -598,40 +586,56 @@ img { height: auto; }
    CORREÇÕES: cards que viram, imagens e roteiros
    ========================================================= */
 
-/* A) Texto de cabeça pra baixo nos cards que viram (bug do Safari/iPhone):
-   o nome da frente aparecia espelhado por cima do verso. */
+/* A) CARDS QUE VIRAM (Personalidades, Guias, Agências, Roteiros)
+   - Frente e verso escondem a "parte de trás" de si mesmos (corrige o texto
+     espelhado/de cabeça pra baixo no Safari/iPhone).
+   - NÃO esconde mais o conteúdo da frente com opacity (isso deixava o card
+     azul vazio depois de desvirar).
+   - Computador: vira com o mouse.
+   - Celular: vira SÓ ao tocar (o :hover gruda no iPhone, então é ignorado). */
 .flip-card-inner,
 .foto-flip-inner {
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
 }
 .flip-card-front,
+.flip-card-back,
+.foto-front,
+.foto-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.flip-card-front,
 .foto-front {
     -webkit-transform: rotateY(0deg);
     transform: rotateY(0deg);
 }
-.flip-card-front *,
-.foto-front *,
-.flip-card-front::after {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+.flip-card-back,
+.foto-back {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
 }
-/* Garantia extra: o conteúdo da frente some na metade da virada */
-.flip-card-front > *,
-.flip-card-front::after,
-.foto-front > * {
-    transition: opacity 0s linear 0.35s;
-}
-.flip-card.flipped .flip-card-front > *,
-.flip-card.flipped .flip-card-front::after,
-.foto-flip.flipped .foto-front > * {
-    opacity: 0;
-}
+
+/* Computador (tem mouse) */
 @media (hover: hover) {
-    .flip-card:hover .flip-card-front > *,
-    .flip-card:hover .flip-card-front::after,
-    .foto-flip:hover .foto-front > * {
-        opacity: 0;
+    .flip-card:hover .flip-card-inner,
+    .foto-flip:hover .foto-flip-inner {
+        -webkit-transform: rotateY(180deg);
+        transform: rotateY(180deg);
+    }
+}
+
+/* Celular / tablet (toque) */
+@media (hover: none) {
+    .flip-card:hover .flip-card-inner,
+    .foto-flip:hover .foto-flip-inner {
+        -webkit-transform: none !important;
+        transform: none !important;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .foto-flip.flipped .foto-flip-inner {
+        -webkit-transform: rotateY(180deg) !important;
+        transform: rotateY(180deg) !important;
     }
 }
 
@@ -652,14 +656,14 @@ img { height: auto; }
     .ponto-item .ponto-img { height: 280px; }
 }
 
-/* C) Roteiros: texto do verso das fotos não cabia e ficava cortado.
-   (sem overflow:auto, porque o Safari esconde o conteúdo com ele) */
+/* C) Roteiros: texto do verso das fotos não cabia e ficava cortado */
 @media (max-width: 900px) {
     .foto-flip { height: 250px; }
     .foto-back {
         padding: 1rem 0.8rem;
         gap: 0.35rem;
         justify-content: flex-start;
+        overflow-y: auto;
     }
     .foto-back > :first-child { margin-top: auto; }
     .foto-back > :last-child { margin-bottom: auto; }
@@ -668,24 +672,15 @@ img { height: auto; }
     .foto-hora { font-size: 0.85rem; padding: 0.2rem 0.8rem; }
 }
 
-/* D) Versos dos cards (Personalidades, Guias, Agências) mais compactos no celular */
+/* D) Versos dos cards (Personalidades, Guias, Agências) com texto longo:
+   começa do topo, rola se precisar e não corta mais */
 @media (max-width: 600px) {
     .flip-card .flip-card-back {
         padding: 1.4rem 1.2rem;
         justify-content: flex-start;
+        overflow-y: auto;
     }
     .flip-card .flip-card-back > :first-child { margin-top: auto; }
     .flip-card .flip-card-back > :last-child { margin-bottom: auto; }
     .flip-card .flip-card-back p { font-size: 0.85rem; line-height: 1.5; }
-    .perso-grid .flip-card { height: 440px; }
-}
-
-/* E) Personalidades: virar ao TOCAR no celular.
-   Antes só virava com :hover, que "gruda" no celular e o card não voltava. */
-.perso-grid .flip-card.flipped .flip-card-inner {
-    transform: rotateY(180deg);
-}
-@media (hover: none) {
-    .perso-grid .flip-card:hover .flip-card-inner { transform: none; }
-    .perso-grid .flip-card.flipped:hover .flip-card-inner { transform: rotateY(180deg); }
 }
