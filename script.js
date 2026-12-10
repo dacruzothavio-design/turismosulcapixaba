@@ -358,24 +358,4 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-
-    // ===== Cards que viram: toque no celular (TODAS as páginas) =====
-    // No celular o :hover "gruda", então o card só vira ao tocar.
-    // Vale para Personalidades, Guias de Turismo, Agências e Roteiros.
-    if (window.matchMedia('(hover: none)').matches) {
-        document.querySelectorAll('.flip-card, .foto-flip').forEach(function (card) {
-            card.addEventListener('click', function (e) {
-                if (e.target.closest('a')) return; // links dentro do card funcionam normal
-                card.classList.toggle('flipped');
-            });
-        });
-    }
-
-    // Tocar em outro card, ou fora dos cards, desvira os que estiverem virados
-    document.addEventListener('click', function (e) {
-        const atual = e.target.closest('.flip-card, .foto-flip');
-        document.querySelectorAll('.flip-card.flipped, .foto-flip.flipped').forEach(function (c) {
-            if (c !== atual) c.classList.remove('flipped');
-        });
-    });
 });
