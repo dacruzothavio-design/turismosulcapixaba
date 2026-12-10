@@ -359,29 +359,46 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ===== Cards que viram: toque no celular =====
-    // ATENÇÃO: guias-turisticos.html, agencia-viagens.html e roteiros.html já têm
-    // um script PRÓPRIO que vira o card ao toque. Se este arquivo também virasse,
-    // o card viraria e desviraria no mesmo toque (parecia que não virava).
-    // Por isso aqui só tratamos a página de Personalidades (.perso-grid) quando
-    // ela NÃO tem script próprio.
-    if (window.matchMedia('(hover: none)').matches && document.querySelector('.perso-grid')) {
-        var paginaTemScriptProprio = /guias-turisticos|agencia-viagens|roteiros/i.test(location.pathname);
-        if (!paginaTemScriptProprio) {
-            document.querySelectorAll('.flip-card').forEach(function (card) {
-                card.addEventListener('click', function (e) {
-                    if (e.target.closest('a')) return; // links dentro do card funcionam normal
-                    card.classList.toggle('flipped');
-                });
-            });
-        }
-    }
+    // ===== Cards que viram: toque no celular (TODAS as páginas) =====
+    // Este é o ÚNICO código que vira os cards no toque. Ele escuta o clique na
+    // fase de "captura" (antes de chegar no card) e para a propagação, assim os
+    // scripts antigos que ainda existem dentro de guias-turisticos.html,
+    // agencia-viagens.html e roteiros.html NÃO viram o card uma segunda vez
+    // (era isso que fazia o card virar e desvirar no mesmo toque = "parado").
+    (function configurarCardsQueViram() {
+        const ehToque = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        const cards = document.querySelectorAll('.flip-card, .foto-flip');
+        if (!ehToque || !cards.length) return;
 
-    // Tocar em outro card, ou fora dos cards, desvira os que estiverem virados
-    document.addEventListener('click', function (e) {
-        const atual = e.target.closest('.flip-card, .foto-flip');
-        document.querySelectorAll('.flip-card.flipped, .foto-flip.flipped').forEach(function (c) {
-            if (c !== atual) c.classList.remove('flipped');
+        const todosVirados = () =>
+            document.querySelectorAll('.flip-card.flipped, .foto-flip.flipped');
+
+        // Um escutador em cada "pai" dos cards (a grade que contém os cards)
+        const pais = new Set();
+        cards.forEach(function (c) { pais.add(c.parentElement); });
+
+        pais.forEach(function (pai) {
+            pai.addEventListener('click', function (e) {
+                const card = e.target.closest('.flip-card, .foto-flip');
+                if (!card || !pai.contains(card)) return;
+
+                // Botões e links do verso (WhatsApp, Instagram, Maps...) funcionam normal
+                if (e.target.closest('a, button')) return;
+
+                e.stopPropagation(); // impede o script antigo da página de virar de novo
+
+                const vaiVirar = !card.classList.contains('flipped');
+                todosVirados().forEach(function (c) {
+                    if (c !== card) c.classList.remove('flipped');
+                });
+                card.classList.toggle('flipped', vaiVirar);
+            }, true);
         });
-    });
+
+        // Tocar fora de qualquer card desvira os que estiverem virados
+        document.addEventListener('click', function (e) {
+            if (e.target.closest('.flip-card, .foto-flip')) return;
+            todosVirados().forEach(function (c) { c.classList.remove('flipped'); });
+        });
+    })();
 });
