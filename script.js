@@ -358,4 +358,23 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // ===== Cards que viram: toque no celular =====
+    // Personalidades só virava com :hover (que "gruda" no celular). Aqui vira ao tocar.
+    if (window.matchMedia('(hover: none)').matches && document.querySelector('.perso-grid')) {
+        document.querySelectorAll('.flip-card').forEach(function (card) {
+            card.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
+                card.classList.toggle('flipped');
+            });
+        });
+    }
+
+    // Tocar em outro card, ou fora dos cards, desvira os que estiverem virados
+    document.addEventListener('click', function (e) {
+        const atual = e.target.closest('.flip-card, .foto-flip');
+        document.querySelectorAll('.flip-card.flipped, .foto-flip.flipped').forEach(function (c) {
+            if (c !== atual) c.classList.remove('flipped');
+        });
+    });
 });
