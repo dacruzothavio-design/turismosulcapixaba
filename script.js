@@ -358,4 +358,30 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // ===== Cards que viram: toque no celular =====
+    // ATENÇÃO: guias-turisticos.html, agencia-viagens.html e roteiros.html já têm
+    // um script PRÓPRIO que vira o card ao toque. Se este arquivo também virasse,
+    // o card viraria e desviraria no mesmo toque (parecia que não virava).
+    // Por isso aqui só tratamos a página de Personalidades (.perso-grid) quando
+    // ela NÃO tem script próprio.
+    if (window.matchMedia('(hover: none)').matches && document.querySelector('.perso-grid')) {
+        var paginaTemScriptProprio = /guias-turisticos|agencia-viagens|roteiros/i.test(location.pathname);
+        if (!paginaTemScriptProprio) {
+            document.querySelectorAll('.flip-card').forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) return; // links dentro do card funcionam normal
+                    card.classList.toggle('flipped');
+                });
+            });
+        }
+    }
+
+    // Tocar em outro card, ou fora dos cards, desvira os que estiverem virados
+    document.addEventListener('click', function (e) {
+        const atual = e.target.closest('.flip-card, .foto-flip');
+        document.querySelectorAll('.flip-card.flipped, .foto-flip.flipped').forEach(function (c) {
+            if (c !== atual) c.classList.remove('flipped');
+        });
+    });
 });
